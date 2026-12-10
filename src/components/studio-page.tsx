@@ -15,6 +15,7 @@ export async function StudioPage({
   query: Record<string, string | string[] | undefined>;
 }) {
   const user = await requireUser();
+  if (id === "character-swap") notFound();
   const aliases: Record<string, string> = {
     images: "marketplace_card",
     video: "video_ad",

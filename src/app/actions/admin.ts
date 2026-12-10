@@ -78,3 +78,25 @@ export async function recordTopUp(
     nextRequestId: randomUUID(),
   };
 }
+
+export async function closeUserAccount(
+  _state: AdminState,
+  form: FormData,
+): Promise<AdminState> {
+  await requireAdmin();
+  const id = String(form.get("userId") ?? "");
+  const reason = String(form.get("reason") ?? "").trim();
+  if (reason.length < 5) return { error: "Write the reason for closing this account." };
+  if (form.get("confirm") !== "on") return { error: "Confirm that the customer’s data will be deleted." };
+  try {
+    await api(`/admin/users/${encodeURIComponent(id)}/close`, {
+      method: "POST",
+      body: JSON.stringify({ reason }),
+    });
+  } catch (e) {
+    return { error: message(e) };
+  }
+  revalidatePath("/admin");
+  revalidatePath(`/admin/users/${id}`);
+  return { success: "Account closed. The customer was emailed and the team was alerted to send the refund." };
+}

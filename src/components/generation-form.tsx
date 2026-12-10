@@ -15,7 +15,7 @@ import {
   MessageSquare,
   Plus,
   SlidersHorizontal,
-  Sparkles,
+  Layers,
   X,
   Paperclip,
   Film,
@@ -115,9 +115,9 @@ export function GenerationForm({
     ),
     [inputVersion, setInputVersion] = useState(0);
   const [modelId, setModelId] = useState(
-    typeof original.videoModel === "string"
+    typeof original.videoModel === "string" && definition.videoModels?.some(m => m.id === original.videoModel)
       ? original.videoModel
-      : (definition.videoModels?.[0]?.id ?? "draft"),
+      : (definition.videoModels?.[0]?.id ?? "premium"),
   );
   const model =
     definition.videoModels?.find((m) => m.id === modelId) ??
@@ -155,9 +155,7 @@ export function GenerationForm({
     );
   const [consent, setConsent] = useState(false),
     [voice, setVoice] = useState(
-      typeof original.voiceReference === "string"
-        ? original.voiceReference
-        : "",
+      "",
     ),
     [voiceInvalid, setVoiceInvalid] = useState(false);
   const [jobs, setJobs] = useState<Job[]>(
@@ -504,7 +502,7 @@ export function GenerationForm({
           >
             <div className="studio-assistant-intro">
               <span className="studio-assistant-icon">
-                <Sparkles size={18} />
+                <Layers size={18} />
               </span>
               <div>
                 <strong>Let’s make something yours.</strong>
@@ -570,7 +568,7 @@ export function GenerationForm({
                   <span
                     className={`studio-message-mark ${isActive(job) ? "is-active" : ""}`}
                   >
-                    <Sparkles size={16} />
+                    <Layers size={16} />
                   </span>
                   <span>
                     <strong>
@@ -600,7 +598,7 @@ export function GenerationForm({
             ))}
             {pending && (
               <div className="studio-job-message" role="status">
-                <Sparkles size={16} />
+                <Layers size={16} />
                 Sending your idea…
               </div>
             )}

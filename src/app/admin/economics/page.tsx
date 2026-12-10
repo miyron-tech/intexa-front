@@ -16,7 +16,7 @@ export default async function EconomicsPage() {
       <div className="card p-5 mb-8">
         <h3 className="font-semibold">Credit pricing</h3>
         <p className="text-sm text-ink-muted mt-2">
-          Images: 10 credits per variant. Video: Draft 10, Standard 20, Premium
+          Images: 10 credits per variant. Video: Premium
           25 credits per second. Unspent purchase value, including reservations:{" "}
           {usd(data.unspentValueUsd)}.
         </p>

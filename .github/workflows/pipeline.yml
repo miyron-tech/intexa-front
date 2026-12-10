@@ -27,6 +27,7 @@ jobs:
         run: |
           bash -n .github/scripts/deploy-production.sh .github/scripts/deploy-from-ci.sh
           python3 .github/scripts/test-deployment.py
+          python3 .github/scripts/test-deploy-secrets.py
   deploy:
     needs: checks
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

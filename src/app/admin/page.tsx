@@ -101,7 +101,7 @@ export default async function UsersPage({
                     href={`/admin/top-ups?email=${encodeURIComponent(user.email)}`}
                     className="text-accent text-xs"
                   >
-                    Add top-up ↗
+                    Add top-up
                   </Link>
                 </td>
               </tr>

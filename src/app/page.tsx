@@ -1,16 +1,21 @@
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { Wordmark } from "@/components/logo";
 import { api } from "@/lib/api";
 import type { Plan } from "@/lib/admin";
+import type { CreditRates } from "@/lib/billing-types";
 import { getCurrentUser } from "@/lib/session";
 import { logout } from "@/app/actions/auth";
 import { StudioLanding } from "@/components/studio-landing";
 import { MobileNavigation } from "@/components/mobile-navigation";
-import { SiteLegalFooter } from "@/components/site-legal-footer";
 import "./studio.css";
 
 export default async function HomePage() {
   const user = await getCurrentUser();
-  const plans = await api<Plan[]>("/plans", { auth: false }).catch(() => []);
+  const [plans, rates] = await Promise.all([
+    api<Plan[]>("/plans", { auth: false }).catch(() => []),
+    api<CreditRates>("/generation/pricing", { auth: false }).catch(() => null),
+  ]);
   const startHref = user ? "/dashboard" : "/register";
 
   return (
@@ -21,7 +26,7 @@ export default async function HomePage() {
           href="/"
           aria-label="intexa-ai.com home"
         >
-          intexa-ai<span className="brand-domain">.com</span>
+          <Wordmark />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/#possibilities">Explore</Link>
@@ -43,7 +48,7 @@ export default async function HomePage() {
           )}
           <Link className="header-start" href={startHref}>
             {user ? "Open workspace" : "Start creating"}
-            <span aria-hidden="true">↗</span>
+            <ChevronRight size={18} aria-hidden="true" />
           </Link>
         </div>
         <MobileNavigation signedIn={Boolean(user)}>
@@ -54,8 +59,7 @@ export default async function HomePage() {
           )}
         </MobileNavigation>
       </header>
-      <StudioLanding startHref={startHref} plans={plans.map(({ id, credits, monthlyCents }) => ({ id, credits, monthlyCents }))} />
-      <SiteLegalFooter />
+      <StudioLanding startHref={startHref} rates={rates} plans={plans.map(({ id, credits, monthlyCents }) => ({ id, credits, monthlyCents }))} />
     </div>
   );
 }

@@ -22,6 +22,17 @@ export interface AdminUser {
   costUsd: number;
   revenueUsd: number;
   incompleteCosts: number;
+  closure?: AccountClosure | null;
+}
+export interface AccountClosure {
+  closedAt: string;
+  closedBy: "customer" | "admin";
+  adminEmail: string | null;
+  reason: string | null;
+  unusedCredits: number;
+  refundCents: number;
+  refundStatus: "pending" | "refunded" | "not_due";
+  refundDueBy: string;
 }
 export interface TopUp {
   id: string;

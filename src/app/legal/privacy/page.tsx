@@ -177,7 +177,7 @@ export default function PrivacyPage() {
             <td>United States</td>
           </tr>
           <tr>
-            <td>AI model providers reached through OpenRouter (currently Google for image and video models, Alibaba for video models and a DeepSeek text model for preparing prompts, which may be hosted by DeepSeek or another inference provider)</td>
+            <td>AI model providers reached through OpenRouter (currently Google for image and video models and a DeepSeek text model for preparing prompts, which may be hosted by DeepSeek or another inference provider)</td>
             <td>Process the prompt and reference images of each generation to produce the result. They do not receive your email address or account details.</td>
             <td>United States and other countries where the relevant provider operates, which may include the People’s Republic of China or Singapore</td>
           </tr>

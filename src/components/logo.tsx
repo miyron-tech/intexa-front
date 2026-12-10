@@ -1,39 +1,7 @@
-/** Mark from logo concept 2: the letter A with a play triangle for a crossbar */
-export function Logo({
-  size = 28,
-  className,
-}: {
-  size?: number;
-  className?: string;
-}) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 64 64"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M9 55 L32 9 L55 55"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M26.5 34.5 L26.5 49.5 Q26.5 51.5 28.3 50.5 L39.5 43.6 Q41 42.5 39.5 41.4 L28.3 34.5 Q26.5 33.5 26.5 34.5Z"
-        fill="var(--accent)"
-      />
-    </svg>
-  );
+/** Custom rounded lettering drawn as vectors, independent of installed fonts. */
+export function Logo({ size = 30, className }: { size?: number; className?: string }) {
+  return <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true" className={className}><circle cx="18" cy="17" r="4.5" fill="currentColor" /><path d="M18 30V48 M31 48V29C31 16 49 16 49 29V48" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
-
 export function Wordmark({ className = "" }: { className?: string }) {
-  return (
-    <span className={`brand-wordmark ${className}`}>
-      intexa-ai<span className="brand-domain">.com</span>
-    </span>
-  );
+  return <span className={`brand-wordmark ${className}`}><svg className="intexa-wordmark-art" width="180" height="36" viewBox="0 0 242 48" fill="none" role="img" aria-label="intexa.ai"><g stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 20V38 M25 38V20 M25 28C25 15 45 16 45 28V38 M59 10V30Q59 38 68 38 M52 20H70 M81 29H101C101 15 80 15 80 29C80 41 95 42 101 35 M114 20L132 38 M132 20L114 38 M165 20V38 M165 29C165 15 144 15 144 29C144 43 165 43 165 29" /></g><circle cx="10" cy="10" r="2.6" fill="currentColor" /><g style={{color:"var(--intexa-logo-accent, #778367)"}}><circle cx="181" cy="37" r="3" fill="currentColor" /><circle cx="230" cy="10" r="2.6" fill="currentColor" /><path d="M215 20V38 M215 29C215 15 194 15 194 29C194 43 215 43 215 29 M230 20V38" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" /></g></svg></span>;
 }

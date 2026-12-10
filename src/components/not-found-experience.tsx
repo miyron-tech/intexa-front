@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
-import { ArrowLeft, ArrowUpRight, Pause, Play, Music2, Facebook, Twitter, Youtube, Instagram } from "lucide-react";
+import { ArrowLeft, ChevronRight, Pause, Play, Music2, Facebook, Twitter, Youtube, Instagram } from "lucide-react";
 
 const videoSrc = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260429_114316_1c7889ad-2885-410e-b493-98119fee0ddb.mp4";
 const groups = [
@@ -53,7 +53,7 @@ export function NotFoundExperience() {
         <nav className="lost-nav" aria-label="Recovery navigation">
           <Link href="/" className="studio-wordmark lost-wordmark" aria-label="intexa-ai.com home">intexa-ai<span className="brand-domain">.com</span></Link>
           <span className="lost-coordinate">BEYOND THE EXPECTED / 404</span>
-          <Link href="/dashboard" className="lost-workspace">Your workspace <ArrowUpRight size={16} /></Link>
+          <Link href="/dashboard" className="lost-workspace">Your workspace <ChevronRight size={16} /></Link>
         </nav>
 
         <motion.section className="lost-hero" aria-labelledby="lost-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
@@ -63,7 +63,7 @@ export function NotFoundExperience() {
           <p className="lost-description">This world exists. The page you’re looking for doesn’t.<br className="hidden md:block" /> Let’s take you somewhere you can create your own.</p>
           <div className="lost-actions">
             <Link href="/" className="lost-home"><ArrowLeft size={17} /> Back to reality <span className="lost-home-note">HOME</span></Link>
-            <Link href="/dashboard" className="lost-create">Or create something new <ArrowUpRight size={17} /></Link>
+            <Link href="/dashboard" className="lost-create">Or create something new <ChevronRight size={17} /></Link>
           </div>
         </motion.section>
 

@@ -6,7 +6,7 @@ import {
   Copy,
   ImagePlus,
   Maximize2,
-  Sparkles,
+  LoaderCircle,
   Video,
   FileText,
   Image as ImageIcon,
@@ -148,7 +148,7 @@ export function StudioPreview({
               <i />
             </div>
             <div className="studio-generation-status" role="status">
-              <Sparkles size={28} strokeWidth={1.3} />
+              <LoaderCircle size={28} strokeWidth={1.3} />
               <h2>{status}</h2>
               <p>
                 {kind === "text"

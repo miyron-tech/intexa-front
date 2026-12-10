@@ -43,7 +43,7 @@ export function JobCard({
           />
         ) : (
           <span className="text-xs text-ink-muted">
-            {job.service === "content_optimization" ? "✦ TikTok captions" : isVideo ? "▷ Video creation" : job.status === "failed" ? "Let’s try another take" : "✳ Bringing your idea to life"}
+            {job.service === "content_optimization" ? "TikTok captions" : isVideo ? "▷ Video creation" : job.status === "failed" ? "Let’s try another take" : "Bringing your idea to life"}
           </span>
         )}
       </div>

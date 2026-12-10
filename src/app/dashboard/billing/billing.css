@@ -20,6 +20,16 @@
 .custom-package-controls { padding: 0 24px 24px; }
 .custom-package-values { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-items: end; gap: 24px; }
 .billing-page input.custom-credit-slider { width: 100%; height: 28px; margin: 24px 0 10px; padding: 0; accent-color: #536337; cursor: pointer; background: transparent; }
+.address-combobox { position: relative; }
+.address-combobox input.has-prefix { padding-left: 42px; }
+.address-combobox-prefix { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; pointer-events: none; }
+.address-flag { width: 20px; height: 15px; flex: none; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(32, 38, 25, .12); }
+.address-combobox-list { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0; max-height: 260px; overflow-y: auto; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line); border-radius: 10px; background: #f5f6ef; box-shadow: var(--shadow); font-size: 13px; }
+.address-combobox-list li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 7px; cursor: pointer; }
+.address-combobox-list li.is-active { background: #dce0d3; }
+.address-combobox-list li.address-combobox-empty { cursor: default; color: var(--ink-muted); }
+.billing-page input[aria-invalid="true"] { border-color: var(--danger); }
+.billing-page input:disabled { opacity: .6; cursor: not-allowed; }
 @media(max-width: 480px) {
   .custom-package-choice { padding: 20px; }
   .custom-package-controls { padding: 0 20px 20px; }

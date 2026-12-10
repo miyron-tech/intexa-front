@@ -1,0 +1,25 @@
+.account-page { max-width: 720px; }
+.account-card { border: 1px solid var(--line); border-radius: 15px; background: #fbfaf6; padding: 26px; margin-bottom: 18px; }
+.account-card .ws-eyebrow { margin-bottom: 14px; }
+.account-card h2 { font-size: 21px; font-weight: 450; letter-spacing: -.6px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.account-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.account-row h2 { margin-bottom: 0; min-width: 0; }
+.account-badge { font-size: 10px; letter-spacing: .6px; text-transform: uppercase; padding: 5px 10px; border-radius: 20px; background: #f3e5d6; color: #8a5a2c; white-space: nowrap; }
+.account-badge.is-ok { background: #e9eedb; color: #4f6131; }
+.account-notice { margin-top: 18px; padding: 18px; border-radius: 10px; background: #ecf0df; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.6; }
+.account-notice b { font-weight: 600; overflow-wrap: anywhere; }
+.account-form { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; max-width: 420px; }
+.account-form .btn { align-self: flex-start; }
+.account-success { margin-top: 18px; padding: 18px; border-radius: 10px; background: #ecf0df; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.account-danger { border-color: #d9b9a3; }
+.account-facts { display: grid; gap: 0; margin: 18px 0 6px; border-radius: 10px; background: #f1f0e8; padding: 4px 16px; }
+.account-facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 13px; flex-wrap: wrap; }
+.account-facts > div + div { border-top: 1px solid var(--line); }
+.account-facts dt { color: var(--ink-muted); }
+.account-facts dd { font-weight: 600; }
+.account-check { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.5; }
+.account-check input { margin-top: 3px; }
+.account-danger-btn { background: #8a3b22; color: #fbfaf6; }
+.account-danger-btn:hover { background: #73301b; }
+.account-danger-btn:disabled { opacity: .6; }
+@media (max-width: 700px) { .account-card { padding: 20px 17px; } }

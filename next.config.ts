@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Standalone-сборка для Docker: тащит только нужные зависимости
   output: "standalone",
+  images: { qualities: [75, 90] },
   // Явный корень: иначе Next находит посторонний package-lock.json выше по дереву
   turbopack: { root: import.meta.dirname },
   experimental: {

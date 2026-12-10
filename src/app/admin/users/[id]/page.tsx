@@ -5,6 +5,7 @@ import { ApiError } from "@/lib/api";
 import { adminApi, usd, type UserEconomics } from "@/lib/admin";
 import { EconomicsMetricsView } from "@/components/economics-metrics";
 import { AdminPagination } from "@/components/admin-table-tools";
+import { CloseAccountForm } from "@/components/admin-forms";
 export default async function UserPage({
   params,
   searchParams,
@@ -204,6 +205,24 @@ export default async function UserPage({
         </p>
       )}
       <AdminPagination page={data.jobs.page} total={data.jobs.total} q="" />
+      {data.user.closure ? (
+        <section className="card p-6 mt-10 text-sm leading-relaxed">
+          <span className="ws-eyebrow">ACCOUNT CLOSED</span>
+          <p className="mt-3">
+            {new Date(data.user.closure.closedAt).toLocaleString("en-GB")} ·{" "}
+            {data.user.closure.closedBy === "admin" ? `by ${data.user.closure.adminEmail ?? "an administrator"}` : "by the customer"}
+          </p>
+          {data.user.closure.reason && <p className="mt-2">Reason: {data.user.closure.reason}</p>}
+          <p className="mt-2">
+            {data.user.closure.unusedCredits.toLocaleString("en-US")} unused credits ·{" "}
+            {data.user.closure.refundCents > 0
+              ? `refund ${usd(data.user.closure.refundCents / 100)} (${data.user.closure.refundStatus}), due by ${new Date(data.user.closure.refundDueBy).toLocaleDateString("en-GB")}`
+              : "no refund due"}
+          </p>
+        </section>
+      ) : data.user.role !== "admin" ? (
+        <CloseAccountForm userId={data.user.id} refund={usd(Math.max(0, Math.round(data.user.unspentValueUsd * 100)) / 100)} />
+      ) : null}
     </>
   );
 }

@@ -172,3 +172,9 @@ h3 {
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .brand-wordmark .brand-domain,.studio-wordmark .brand-domain{color:#858f74;font-size:.7em;letter-spacing:-.5px;align-self:baseline;margin-left:1px}
+
+/* Shared, resolution-independent Intexa mark. */
+.brand-wordmark .intexa-brand-mark{flex:none;width:1.35em;height:1.35em;margin-right:.32em;color:currentColor}
+
+.brand-wordmark .intexa-wordmark-art{display:block;width:180px;max-width:100%;height:auto;overflow:visible}
+@media(max-width:480px){.brand-wordmark .intexa-wordmark-art{width:148px}}

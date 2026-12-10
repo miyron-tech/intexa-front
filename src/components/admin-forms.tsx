@@ -1,6 +1,8 @@
 "use client";
+import { Check } from "lucide-react";
+
 import { useActionState } from "react";
-import { savePlan, recordTopUp } from "@/app/actions/admin";
+import { savePlan, recordTopUp, closeUserAccount } from "@/app/actions/admin";
 interface Plan {
   id: string;
   name: string;
@@ -79,7 +81,7 @@ export function PlanForm({ plan }: { plan: Plan }) {
         </p>
       )}
       <button className="btn btn-primary w-full mt-auto" disabled={pending}>
-        {pending ? "Saving…" : "Save plan"} <span aria-hidden="true">↗</span>
+        {pending ? "Saving…" : "Save plan"} <Check size={16} aria-hidden="true" />
       </button>
     </form>
   );
@@ -175,7 +177,38 @@ export function TopUpForm({
       )}
       <button disabled={pending} className="btn btn-primary">
         {pending ? "Recording…" : "Record payment & add credits"}{" "}
-        <span aria-hidden="true">↗</span>
+        <Check size={16} aria-hidden="true" />
+      </button>
+    </form>
+  );
+}
+
+/** Closing a customer account: the reason is required, emailed to the customer and kept in the audit log with the admin. */
+export function CloseAccountForm({ userId, refund }: { userId: string; refund: string }) {
+  const [state, action, pending] = useActionState(closeUserAccount, {});
+  if (state.success) return <p role="status" className="card p-6 text-sm">{state.success}</p>;
+  return (
+    <form action={action} className="card p-6 flex flex-col gap-4 mt-10">
+      <input type="hidden" name="userId" value={userId} />
+      <div>
+        <span className="ws-eyebrow">DANGER ZONE</span>
+        <h3 className="text-xl mt-2 tracking-tight">Close this account</h3>
+        <p className="text-xs text-ink-muted leading-relaxed mt-3">
+          Deletes the customer’s personal data, billing details and creations. Refund due for unused paid credits: <b>{refund}</b>.
+          The customer receives an email with your reason, the refund amount and the 3–7 day refund period. Your name is recorded in the audit log.
+        </p>
+      </div>
+      <label className="label">
+        Reason (shown to the customer)
+        <textarea className="field mt-2 min-h-24" name="reason" required minLength={5} maxLength={1000} placeholder="For example: repeated violations of the Acceptable Use Policy." />
+      </label>
+      <label className="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="confirm" required className="mt-1" />
+        <span>I understand this cannot be undone.</span>
+      </label>
+      {state.error && <p role="alert" className="text-sm text-danger">{state.error}</p>}
+      <button type="submit" className="btn btn-primary self-start" disabled={pending}>
+        {pending ? "Closing…" : "Close account"}
       </button>
     </form>
   );

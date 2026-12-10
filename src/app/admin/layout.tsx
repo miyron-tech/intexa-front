@@ -30,7 +30,7 @@ export default async function AdminLayout({
           href="/dashboard"
           className="hidden sm:block text-xs text-ink-muted"
         >
-          Open workspace ↗
+          Open workspace
         </Link>
       </div>
       <AdminNavigation />

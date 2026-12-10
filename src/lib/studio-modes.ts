@@ -103,12 +103,6 @@ export function studioModes(
           title: p.id === "custom" ? "Video from scratch" : p.title,
         }),
       ),
-      {
-        id: "character_swap",
-        service: "character_swap" as ServiceId,
-        preset: "wan-std",
-        ...modeStyle.character_swap,
-      },
     ];
   return services
     .filter((s) => sectionFor(s.id) === section)

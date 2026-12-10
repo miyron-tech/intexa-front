@@ -1,3 +1,4 @@
+import { Wallet } from "lucide-react";
 import { randomUUID } from "node:crypto";
 import { adminApi, dollars, type TopUp, type PageData } from "@/lib/admin";
 import { TopUpForm } from "@/components/admin-forms";
@@ -72,7 +73,7 @@ export default async function TopUpsPage({
           </table>
           {!data.rows.length && (
             <div className="py-20 px-6 text-center">
-              <span className="text-4xl text-accent">✳</span>
+              <Wallet size={36} className="text-accent" aria-hidden="true" />
               <h3 className="text-xl mt-4">A clear record, from the start.</h3>
               <p className="text-sm text-ink-muted mt-2">
                 {q

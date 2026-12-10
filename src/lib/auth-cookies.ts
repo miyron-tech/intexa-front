@@ -13,6 +13,7 @@ export interface AuthTokens {
 export interface User {
   id: string;
   email: string;
+  emailVerified: boolean;
   createdAt: string;
   role: "user" | "admin";
   creditBalance: number;

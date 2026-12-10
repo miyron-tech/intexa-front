@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as z from "zod";
 import { api, ApiError } from "@/lib/api";
@@ -109,4 +110,60 @@ export async function resetPassword(_state: RecoveryState, data: FormData): Prom
     await clearSession();
     return { success: true };
   } catch (error) { return { message: apiErrorMessage(error) }; }
+}
+
+const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
+export type EmailLinkResult = { ok: boolean; message: string };
+/** Opens a link from an email: confirming the address after sign-up, or the new address after a change. */
+export async function confirmEmailLink(kind: "verify" | "change", token: string): Promise<EmailLinkResult> {
+  if (!TOKEN_RE.test(token)) return { ok: false, message: "This link is incomplete. Open the full link from your email." };
+  try {
+    const { message } = await api<{ message: string }>(kind === "verify" ? "/auth/verify-email" : "/auth/confirm-email-change", {
+      method: "POST", auth: false, body: JSON.stringify({ token }),
+    });
+    return { ok: true, message };
+  } catch (error) { return { ok: false, message: apiErrorMessage(error) }; }
+}
+
+export type AccountState = { ok?: boolean; message?: string; newEmail?: string };
+export async function resendVerification(): Promise<AccountState> {
+  try {
+    const { message } = await api<{ message: string }>("/auth/resend-verification", { method: "POST" });
+    revalidatePath("/dashboard", "layout");
+    return { ok: true, message };
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) redirect("/login");
+    return { message: apiErrorMessage(error) };
+  }
+}
+
+export async function requestEmailChange(_state: AccountState, data: FormData): Promise<AccountState> {
+  const newEmail = String(data.get("newEmail") ?? "").trim().toLowerCase();
+  const password = String(data.get("password") ?? "");
+  if (!z.email().max(320).safeParse(newEmail).success) return { newEmail, message: "Enter a valid email address" };
+  if (!password) return { newEmail, message: "Enter your current password" };
+  try {
+    const { message } = await api<{ message: string }>("/auth/change-email", {
+      method: "POST", body: JSON.stringify({ newEmail, password }),
+    });
+    return { ok: true, message };
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) redirect("/login");
+    return { newEmail, message: apiErrorMessage(error) };
+  }
+}
+
+export type ClosureQuote = { unusedCredits: number; refundCents: number; activeGenerations: number; currency: string; refundDays: { min: number; max: number } };
+export async function closeAccount(_state: AccountState, data: FormData): Promise<AccountState> {
+  const password = String(data.get("password") ?? "");
+  if (!password) return { message: "Enter your current password" };
+  if (data.get("confirm") !== "on") return { message: "Confirm that you understand this cannot be undone" };
+  try {
+    await api("/account/close", { method: "POST", body: JSON.stringify({ password, confirm: true }) });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) redirect("/login");
+    return { message: apiErrorMessage(error) };
+  }
+  await clearSession();
+  redirect("/account-closed");
 }
