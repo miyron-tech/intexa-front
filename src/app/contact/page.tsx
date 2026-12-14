@@ -63,6 +63,8 @@ export default async function ContactPage() {
               <div><dt>Company code</dt><dd>{company.code}</dd></div>
               <div><dt>Registered office</dt><dd>{company.address}</dd></div>
               <div><dt>VAT</dt><dd>{company.vatCode ?? "Not VAT-registered"}</dd></div>
+              {company.phone && <div><dt>Phone</dt><dd><a href={phoneHref(company.phone)}>{company.phone}</a></dd></div>}
+              <div><dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
             </dl>
             <p className="site-links"><Link href="/legal/imprint">Legal Notice</Link></p>
           </aside>
