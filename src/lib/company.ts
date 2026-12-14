@@ -13,7 +13,7 @@ export const company = {
   email: "support@intexa-ai.com",
   website: "intexa-ai.com",
   /** Company phone in international format and its hours with the time zone. Null hides the phone line everywhere. */
-  phone: "+370 612 33412" as string | null,
+  phone: "+371 2671 6912" as string | null,
   phoneHours: "Mon–Fri, 9:00–17:00 (Vilnius time, EET/EEST)",
   /** The provider that hosts the support mailbox and sends service emails (MX and SPF of intexa-ai.com point to it). */
   mailProvider: { name: "Namecheap Private Email (Namecheap, Inc.)", location: "United States" } as { name: string; location: string } | null,
