@@ -28,7 +28,7 @@ export function LoginForm({ next }: { next?: string }) {
         required
         errors={state?.errors?.password}
       />
-      <Link href="/forgot-password" className="self-end text-sm text-ink-muted hover:underline">Forgot password?</Link>
+      <Link href="/forgot-password" className="self-end inline-flex min-h-11 items-center text-sm text-ink-muted hover:underline">Forgot password?</Link>
       {state?.message && (
         <p role="alert" className="text-sm text-danger">
           {state.message}

@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CompanyDetails, LegalDocument } from "@/components/legal-document";
-import { company } from "@/lib/company";
+import { company, phoneHref } from "@/lib/company";
 
-export const metadata: Metadata = { title: "Legal Notice" };
+export const metadata: Metadata = pageMetadata("/legal/imprint", "Legal Notice", "Company details of Intexa Group UAB, operator of intexa-ai.com: registered office, company code, contacts and supervisory authorities.");
 
 export default function ImprintPage() {
   return (
-    <LegalDocument title="Legal Notice" updated="2026-09-29">
+    <LegalDocument title="Legal Notice" updated="2026-12-11">
       <p>{company.website} is operated by:</p>
       <CompanyDetails />
 
       <h2 id="contact">Contact</h2>
       <p>
-        Email: <a href={`mailto:${company.email}`}>{company.email}</a>. We reply in English. This address is also for
-        complaints, withdrawal requests, privacy requests and content reports.
+        Email: <a href={`mailto:${company.email}`}>{company.email}</a>
+        {company.phone && <> · Phone: <a href={phoneHref(company.phone)}>{company.phone}</a> ({company.phoneHours})</>}. You can
+        also write to us through our <Link href="/contact">contact form</Link>. We reply in English and Lithuanian. This address
+        is also for complaints, withdrawal requests, privacy requests and content reports.
       </p>
 
       <h2 id="dsa">Digital Services Act points of contact</h2>

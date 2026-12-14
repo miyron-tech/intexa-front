@@ -1,13 +1,18 @@
 // Types and constants without server-only: client components import these too
 
 export type ServiceId =
-  "marketplace_card" | "product_shot" | "video_ad" | "avatar" | "character_swap" | "content_optimization";
+  | "text_to_image" | "marketplace_card" | "product_shot" | "avatar" | "social_cover" | "ad_creative" | "presentation_visual"
+  | "video_ad" | "character_swap" | "content_optimization";
 export type JobStatus = "queued" | "running" | "succeeded" | "failed";
 
 export interface Preset {
   id: string;
   title: string;
   description: string;
+  /** The mode needs the product photo (video: Product demo, Unboxing) */
+  requiresImage?: boolean;
+  /** Starter prompts shown in the chat for this mode */
+  suggestions?: string[];
 }
 
 export interface MarketplaceSpec {
@@ -26,7 +31,10 @@ export interface VideoModelOption {
   durations: number[];
   totalDurations?: number[];
   durationPrices?: Record<number,number>;
+  /** One price rule: credits per second, billed in whole steps, with a minimum per video */
   creditsPerSecond: number;
+  stepSeconds: number;
+  minCredits: number;
 }
 
 export interface ServiceDefinition {
@@ -37,7 +45,10 @@ export interface ServiceDefinition {
   inputImages: { min: number; max: number; label: string };
   presets: Preset[];
   maxOutputs: number;
+  /** Ad creatives start at 2 variations for an A/B test */
+  minOutputs?: number;
   creditsPerImage: number;
+  suggestions?: string[];
   pricingVersion: string;
   marketplaces?: MarketplaceSpec[];
   videoModels?: VideoModelOption[];

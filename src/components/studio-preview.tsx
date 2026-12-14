@@ -22,6 +22,7 @@ export function StudioPreview({
   onUseReference,
   onExtend,
   onRetry,
+  photoOptional = false,
 }: {
   job?: Job;
   pending: boolean;
@@ -31,6 +32,8 @@ export function StudioPreview({
   onUseReference: (url: string) => void;
   onExtend: (job: Job) => void;
   onRetry: (job: Job) => void;
+  /** No photo is needed in this mode: the empty canvas does not ask for one */
+  photoOptional?: boolean;
 }) {
   const [index, setIndex] = useState(0),
     [copied, setCopied] = useState(false),
@@ -134,7 +137,9 @@ export function StudioPreview({
             <p>
               {kind === "text"
                 ? "Describe your video on the left. Your hook, captions and hashtags will appear here."
-                : "Add a reference or describe your idea. Your creation will appear right here."}
+                : photoOptional
+                  ? "Describe your idea. A photo is optional."
+                  : "Add a photo and describe your idea."}
             </p>
             <span className="studio-canvas-corner top-left" />
             <span className="studio-canvas-corner bottom-right" />

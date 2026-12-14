@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalDocument } from "@/components/legal-document";
 import { company } from "@/lib/company";
 
-export const metadata: Metadata = { title: "Refund & Withdrawal Policy" };
+export const metadata: Metadata = pageMetadata("/legal/refunds", "Refund & Withdrawal Policy", "Your 14-day right of withdrawal, automatic credit returns for failed generations and refunds of unused purchased credits to your card.");
 
 export default function RefundsPage() {
   return (
     <LegalDocument
       title="Refund & Withdrawal Policy"
-      updated="2026-09-29"
+      updated="2026-12-11"
       intro={
         <>
           <p>In short:</p>
           <ul>
             <li>If you are a consumer, you can withdraw from a credit purchase within 14 days.</li>
             <li>
-              Once you start generating with purchased credits and confirm that you lose your right of withdrawal, the credits you
-              use are no longer refundable under that right.
+              At checkout you ask us to add the credits right away and confirm that you lose the right of withdrawal for the
+              credits you use. Credits you have not used stay refundable.
             </li>
             <li>If a generation fails, its credits come back to your balance automatically.</li>
-            <li>Unused purchased credits are refunded when you close your account.</li>
+            <li>Unused purchased credits are refunded when you close your account. Refunds are made to the card used for payment.</li>
             <li>Your legal rights if the Service is faulty always apply.</li>
           </ul>
         </>
@@ -67,9 +68,11 @@ export default function RefundsPage() {
         <li>we confirmed your consent and acknowledgement on a durable medium (by email).</li>
       </ol>
       <p>
-        Before you first use purchased credits within the 14-day period, we ask you to give this consent and acknowledgement with
-        a separate checkbox, which is never pre-ticked. You do not have to tick it; if you do not, you can wait until the
-        withdrawal period ends before generating.
+        We ask for this consent and acknowledgement at checkout, next to the pay button, with a second checkbox that is never
+        pre-ticked: “I ask you to add the credits right away and understand that I lose the right of withdrawal for the credits I
+        use.” The first checkbox is your acceptance of the Terms of Service and this policy. The pay button works only when both
+        are ticked. After payment, we send you a confirmation email with the package, the price, these documents and the
+        confirmation of your consent and acknowledgement.
       </p>
       <p>
         <strong>What this means in practice.</strong> If you withdraw after using some purchased credits with this consent, you
@@ -81,8 +84,9 @@ export default function RefundsPage() {
       <h2 id="unused">3. Unused credits when your account closes (consumers)</h2>
       <ul>
         <li>
-          If you close your account at any time, we refund the remaining purchase value of your unused purchased credits, within
-          14 days of closure.
+          If you close your account at any time (on the Account page of your workspace, “Close account and refund unused
+          credits”, or by email), we refund the remaining purchase value of your unused purchased credits to the card used for
+          payment within 14 days of closure, and we email you the amount.
         </li>
         <li>
           If we close your account without fault on your part, stop providing the Service, or you close your account because you
@@ -139,15 +143,16 @@ export default function RefundsPage() {
       <h2 id="how">7. How to request a refund and how refunds are paid</h2>
       <ul>
         <li>
-          Email <a href={`mailto:${company.email}`}>{company.email}</a> from your account email address, with the purchase
-          concerned and the reason (a reason is not needed for withdrawal).
+          Email <a href={`mailto:${company.email}`}>{company.email}</a> from your account email address, or use our{" "}
+          <Link href="/contact">contact form</Link> (topic “Refund or withdrawal”), with the purchase concerned and the reason
+          (a reason is not needed for withdrawal). The payment number is shown in your payment history and in your order email.
         </li>
         <li>We reply within 14 days. If you are not satisfied, see the complaint and dispute rules in section 16 of the Terms.</li>
         <li>
-          Refunds are paid in the currency and by the payment method you used. If you paid by bank transfer, we refund to the
-          same account. For card payments, the time until the money appears depends on your bank.
+          Refunds are made to the card used for payment, in the currency you paid in. The time until the money appears depends
+          on your bank.
         </li>
-        <li>We refund the amount you actually paid, including any VAT, not the credit price of generations.</li>
+        <li>We refund the amount you actually paid, not the credit price of generations.</li>
       </ul>
 
       <h2 id="chargebacks">8. Chargebacks and payment disputes</h2>

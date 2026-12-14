@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalDocument } from "@/components/legal-document";
 import { company } from "@/lib/company";
 
-export const metadata: Metadata = { title: "Acceptable Use Policy" };
+export const metadata: Metadata = pageMetadata("/legal/acceptable-use", "Acceptable Use Policy", "What you may and may not create with intexa-ai.com, how AI content is labelled and how to report illegal content.");
 
 export default function AcceptableUsePage() {
   return (
     <LegalDocument
       title="Acceptable Use & AI Content Policy"
-      updated="2026-09-29"
+      updated="2026-12-11"
       intro={
         <p>
           This policy is part of our <Link href="/legal/terms">Terms of Service</Link>. It sets out what you may and may not
@@ -129,7 +130,7 @@ export default function AcceptableUsePage() {
       <p>
         Anyone, with or without an account, can report content on the Service that they believe is illegal or breaches this
         policy (Article 16 DSA). Send your notice to <a href={`mailto:${company.email}`}>{company.email}</a> with the subject
-        line “Content report”. Please include:
+        line “Content report”, or use our <Link href="/contact">contact form</Link> with the topic “Report content”. Please include:
       </p>
       <ol>
         <li>a sufficiently substantiated explanation of why you believe the content is illegal or breaches this policy;</li>

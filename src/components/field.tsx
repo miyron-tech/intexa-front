@@ -8,7 +8,7 @@ interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
   errors?: string[];
 }
 
-export function Field({ label, name, errors, type, ...input }: FieldProps) {
+export function Field({ label, name, errors, type, 'aria-describedby': describedBy, ...input }: FieldProps) {
   const [visible, setVisible] = useState(false);
   const password = type === 'password';
   const errorId = errors?.length ? `${name}-error` : undefined;
@@ -21,11 +21,11 @@ export function Field({ label, name, errors, type, ...input }: FieldProps) {
         id={name}
         name={name}
         aria-invalid={errorId ? true : undefined}
-        aria-describedby={errorId}
+        aria-describedby={[describedBy, errorId].filter(Boolean).join(' ') || undefined}
         className={`field ${password ? 'pr-12' : ''}`}
         {...input}
         type={password ? visible ? 'text' : 'password' : type}
-      />{password && <button type="button" onClick={() => setVisible(value => !value)} disabled={input.disabled} aria-label={`${visible ? 'Hide' : 'Show'} ${label.toLowerCase()}`} aria-pressed={visible} aria-controls={name} className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-lg text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">{visible ? <EyeOff size={18} aria-hidden="true"/> : <Eye size={18} aria-hidden="true"/>}</button>}</div>
+      />{password && <button type="button" onClick={() => setVisible(value => !value)} disabled={input.disabled} aria-label={`${visible ? 'Hide' : 'Show'} ${label.toLowerCase()}`} aria-pressed={visible} aria-controls={name} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-lg text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">{visible ? <EyeOff size={18} aria-hidden="true"/> : <Eye size={18} aria-hidden="true"/>}</button>}</div>
       {errorId && (
         <ul id={errorId} className="text-sm text-danger">
           {errors!.map((error) => (

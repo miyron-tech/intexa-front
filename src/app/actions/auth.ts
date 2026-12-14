@@ -55,7 +55,7 @@ export async function register(
     }
     return { message: apiErrorMessage(error), email };
   }
-  redirect("/dashboard");
+  redirect(safeNext(formData.get("next")));
 }
 
 export async function login(
@@ -166,4 +166,29 @@ export async function closeAccount(_state: AccountState, data: FormData): Promis
   }
   await clearSession();
   redirect("/account-closed");
+}
+
+const NewPassword = RegisterSchema.shape.password;
+/** Account page: change the password. This device gets fresh tokens, every other session is signed out. */
+export async function changePassword(_state: AccountState, data: FormData): Promise<AccountState & { errors?: Partial<Record<"currentPassword" | "newPassword" | "confirmPassword", string[]>> }> {
+  const currentPassword = String(data.get("currentPassword") ?? "");
+  const newPassword = String(data.get("newPassword") ?? "");
+  const confirmPassword = String(data.get("confirmPassword") ?? "");
+  if (!currentPassword) return { errors: { currentPassword: ["Enter your current password"] } };
+  const checked = NewPassword.safeParse(newPassword);
+  if (!checked.success) return { errors: { newPassword: [checked.error.issues[0].message] } };
+  if (newPassword !== confirmPassword) return { errors: { confirmPassword: ["Passwords do not match"] } };
+  if (newPassword === currentPassword) return { errors: { newPassword: ["Choose a new password that is different from the current one"] } };
+  try {
+    const { tokens } = await api<{ tokens: AuthTokens }>("/auth/change-password", {
+      method: "POST", body: JSON.stringify({ currentPassword, newPassword }),
+    });
+    await saveSession(tokens);
+    return { ok: true, message: "Your password was changed. Other devices were signed out, and we sent a notice to your email." };
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) redirect("/login");
+    if (error instanceof ApiError && error.status === 400 && /current password/i.test(error.messages.join(" ")))
+      return { errors: { currentPassword: ["Current password is incorrect"] } };
+    return { message: apiErrorMessage(error) };
+  }
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { company, legalLinks } from "@/lib/company";
+import { company, legalLinks, phoneHref } from "@/lib/company";
 
 // Shared frame for /legal/* pages. Body is plain h2/h3/p/ul/table markup styled by legal.css.
 export function LegalDocument({ title, updated, intro, children }: { title: string; updated: string; intro?: ReactNode; children: ReactNode }) {
@@ -30,6 +30,7 @@ export function CompanyDetails() {
       <dt>Registered office</dt><dd>{company.address}</dd>
       <dt>VAT code</dt><dd>{company.vatCode ?? "Not VAT-registered"}</dd>
       <dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+      {company.phone && <><dt>Phone</dt><dd><a href={phoneHref(company.phone)}>{company.phone}</a> · {company.phoneHours}</dd></>}
     </dl>
   );
 }

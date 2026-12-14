@@ -9,6 +9,10 @@ import {
   Clapperboard,
   Replace,
   Captions,
+  Type,
+  Smartphone,
+  Megaphone,
+  Presentation,
 } from "lucide-react";
 import type { ServiceDefinition, ServiceId } from "./generation-types";
 export type StudioSection = "images" | "video" | "content";
@@ -44,6 +48,30 @@ export const modeStyle: Record<
     color: "#558c79",
     tint: "#e2efe7",
     title: "Portraits & avatars",
+  },
+  text_to_image: {
+    icon: Type,
+    color: "#5f6f2a",
+    tint: "#eef2dc",
+    title: "Text to image",
+  },
+  social_cover: {
+    icon: Smartphone,
+    color: "#a5576f",
+    tint: "#f6e4ea",
+    title: "Social covers",
+  },
+  ad_creative: {
+    icon: Megaphone,
+    color: "#b0602f",
+    tint: "#f8e8da",
+    title: "Ad creatives",
+  },
+  presentation_visual: {
+    icon: Presentation,
+    color: "#4f6f9e",
+    tint: "#e4ecf7",
+    title: "Presentation visuals",
   },
   custom: {
     icon: Film,
@@ -104,8 +132,11 @@ export function studioModes(
         }),
       ),
     ];
+  const order = ["marketplace_card", "product_shot", "avatar", "text_to_image", "social_cover", "ad_creative", "presentation_visual"];
+  const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
   return services
     .filter((s) => sectionFor(s.id) === section)
+    .sort((a, b) => rank(a.id) - rank(b.id))
     .map((s) => ({
       id: s.id,
       service: s.id,

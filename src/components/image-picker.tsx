@@ -4,6 +4,25 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPTED = ["image/jpeg", "image/png", "image/webp"];
+const NOT_AN_IMAGE = "This file is not a valid image.";
+
+/** Checks the file's content, not its name: the bytes must be JPEG, PNG or WebP, and the picture must decode. */
+async function isRealImage(file: File): Promise<boolean> {
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const ascii = (from: number, to: number) => String.fromCharCode(...head.slice(from, to));
+  const jpeg = head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
+  const png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((byte, index) => head[index] === byte);
+  const webp = ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP";
+  if (!jpeg && !png && !webp) return false;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const ok = bitmap.width > 0 && bitmap.height > 0;
+    bitmap.close();
+    return ok;
+  } catch {
+    return false;
+  }
+}
 
 interface Picked {
   id: string;
@@ -44,16 +63,20 @@ export function ImagePicker({
     if (!files?.length) return;
     setError(null);
     const room = max - items.length;
-    if (room <= 0) { setError(`Up to ${max} reference photos. Remove one to add another.`); return; }
+    if (room <= 0) { setError(max === 1 ? "Only 1 reference photo. Remove it to add another." : `Up to ${max} reference photos. Remove one to add another.`); return; }
     const accepted: Picked[] = [];
 
     for (const file of Array.from(files).slice(0, room)) {
       if (!ACCEPTED.includes(file.type)) {
-        setError("Only JPEG, PNG and WebP are supported");
+        setError("Only JPEG, PNG and WebP are supported.");
         continue;
       }
       if (file.size > MAX_BYTES) {
-        setError(`${file.name}: file is larger than 10 MB`);
+        setError(`${file.name}: file is larger than 10 MB.`);
+        continue;
+      }
+      if (!(await isRealImage(file))) {
+        setError(NOT_AN_IMAGE);
         continue;
       }
       accepted.push({
@@ -63,6 +86,7 @@ export function ImagePicker({
       });
     }
 
+    if (files.length > room) setError(max === 1 ? "Only 1 reference photo. Remove it to add another." : `Up to ${max} reference photos. Remove one to add another.`);
     if (accepted.length) update([...items, ...accepted]);
     if (inputRef.current) inputRef.current.value = "";
   }, [items, max, update]);
@@ -97,11 +121,12 @@ export function ImagePicker({
             />
             <button
               type="button"
-              onClick={() =>
-                update(items.filter((candidate) => candidate.id !== item.id))
-              }
+              onClick={() => {
+                setError(null);
+                update(items.filter((candidate) => candidate.id !== item.id));
+              }}
               aria-label={`Remove ${item.name}`}
-              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-paper"
+              className="image-remove absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full bg-ink text-paper before:absolute before:-inset-1.5 before:content-['']"
             >
               ×
             </button>
@@ -128,9 +153,9 @@ export function ImagePicker({
         className="hidden"
         onChange={(event) => void handleFiles(event.target.files)}
       />
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       <p className="hint">
-        Up to {max === 1 ? "one file" : `${max} files`}, JPEG, PNG or WebP, max
+        {max === 1 ? "One photo" : `Up to ${max} photos`}, JPEG, PNG or WebP, max
         10 MB each. You can also paste a photo with Ctrl+V (⌘V on Mac).
       </p>
     </div>

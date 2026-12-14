@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalDocument } from "@/components/legal-document";
 import { company } from "@/lib/company";
 
-export const metadata: Metadata = { title: "Cookie Policy" };
+export const metadata: Metadata = pageMetadata("/legal/cookies", "Cookie Policy", "intexa-ai.com uses only the two cookies needed to keep you signed in. No analytics, advertising or tracking cookies.");
 
 export default function CookiesPage() {
   return (
     <LegalDocument
       title="Cookie Policy"
-      updated="2026-09-29"
+      updated="2026-12-11"
       intro={
         <p>
-          {company.website} uses only cookies and browser storage that are strictly necessary for the Service you ask for. We do
+          {company.website} uses only cookies that are strictly necessary for the Service you ask for. We do
           not use analytics, advertising or tracking cookies, so we do not show a cookie consent banner. If this changes, we will
           ask for your consent before setting any non-essential cookie.
         </p>
@@ -46,18 +47,11 @@ export default function CookiesPage() {
             <td>30 days</td>
             <td>{company.website} (first party)</td>
           </tr>
-          <tr>
-            <td><code>aigenerate:draft:&lt;account ID&gt;</code></td>
-            <td>Local storage</td>
-            <td>Saves a workspace draft (your prompt text and settings) in your browser, only when you click to save it. It is never sent to our servers. Reference images are not saved.</td>
-            <td>Until you delete it or clear your browser data</td>
-            <td>{company.website} (first party)</td>
-          </tr>
         </tbody>
       </table>
       <p>
-        Both cookies are set only when you sign in or register, and are deleted when you sign out. All three items are strictly
-        necessary for the functions you request, so they do not require consent.
+        Both cookies are set only when you sign in or register, and are deleted when you sign out. They are strictly necessary
+        for the functions you request, so they do not require consent. We do not use local storage.
       </p>
 
       <h2 id="third-parties">3. Third-party content</h2>
@@ -66,22 +60,19 @@ export default function CookiesPage() {
           Our fonts are served from our own servers. Your browser does not connect to Google or any other font service.
         </li>
         <li>
-          Our “page not found” screen plays a video delivered by Amazon CloudFront. Your browser connects to CloudFront to load
-          it, which reveals your IP address and browser information to Amazon. No cookies are set by it on our behalf.
+          All images and videos on our pages are served from our own servers. No social media plugins or tracking pixels are
+          loaded.
         </li>
         <li>
-          If online checkout is enabled, the payment page or payment form of our payment provider may set its own strictly
-          necessary cookies for fraud prevention and secure payment. The provider’s cookie notice is linked at checkout.
-        </li>
-        <li>
-          Links to social networks are plain links. No social media plugins or tracking pixels are loaded.
+          The payment page of our payment provider, {company.paymentProvider}, may set its own strictly necessary cookies for
+          fraud prevention and secure payment. The provider’s cookie notice is linked at checkout.
         </li>
       </ul>
 
       <h2 id="control">4. How to control cookies</h2>
       <p>
         You can delete or block cookies and local storage in your browser settings. If you block our cookies, you will not be
-        able to sign in. Deleting local storage removes saved drafts.
+        able to sign in.
       </p>
 
       <h2 id="more">5. More information</h2>

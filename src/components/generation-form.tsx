@@ -12,7 +12,7 @@ import {
   ArrowUp,
   Check,
   ChevronDown,
-  MessageSquare,
+  RotateCcw,
   Plus,
   SlidersHorizontal,
   Layers,
@@ -34,6 +34,7 @@ import {
 } from "@/lib/studio-modes";
 import type { Job, ServiceDefinition } from "@/lib/generation-types";
 import type { SwapSettings } from "@/components/character-swap-form";
+import { videoCredits, videoRuleText } from "@/lib/pricing";
 
 function dataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -131,12 +132,16 @@ export function GenerationForm({
       : (definition.aspectRatios?.[0]?.id ?? "1:1"),
   );
   const [marketplace, setMarketplace] = useState(
-    typeof original.marketplace === "string"
+    typeof original.marketplace === "string" &&
+      definition.marketplaces?.some((m) => m.id === original.marketplace)
       ? original.marketplace
-      : (definition.marketplaces?.[0]?.id ?? "wildberries"),
+      : (definition.marketplaces?.[0]?.id ?? ""),
   );
+  const minOutputs = definition.minOutputs ?? 1;
   const [count, setCount] = useState(
-    typeof original.count === "number" ? original.count : 1,
+    typeof original.count === "number"
+      ? Math.max(minOutputs, original.count)
+      : minOutputs,
   );
   const [customSize, setCustomSize] = useState(
     Boolean(original.outputWidth && original.outputHeight),
@@ -198,10 +203,24 @@ export function GenerationForm({
   const price = swap
     ? Math.ceil(swapDuration) * (swapSettings?.rates[swapQuality] ?? 0)
     : model
-      ? (model.durationPrices?.[duration] ?? model.creditsPerSecond * duration)
+      ? (model.durationPrices?.[duration] ?? videoCredits(duration, model))
       : definition.creditsPerImage * count;
   const enough = price <= creditBalance,
-    spec = definition.marketplaces?.find((m) => m.id === marketplace);
+    spec =
+      definition.marketplaces?.find((m) => m.id === marketplace) ??
+      definition.marketplaces?.[0];
+  const videoPreset = video
+    ? definition.presets.find((p) => p.id === mode.preset)
+    : undefined;
+  const activePreset = video
+    ? videoPreset
+    : definition.presets.find((p) => p.id === preset);
+  const suggestions = content
+    ? [
+        "A funny caption for a behind-the-scenes video",
+        "A short hook for my new product launch",
+      ]
+    : (activePreset?.suggestions ?? definition.suggestions ?? []);
   const displayRatio = customSize
     ? `${outputWidth} × ${outputHeight}`
     : spec
@@ -213,8 +232,10 @@ export function GenerationForm({
     content ||
     Boolean(extension) ||
     (!swap && (imageCount === 0 || (mode.preset === "custom" && video)));
+  const photoRequired =
+    definition.inputImages.min > 0 || Boolean(videoPreset?.requiresImage);
   const missingImage =
-    !swap && imageCount < definition.inputImages.min && !extension;
+    !swap && !extension && (imageCount < definition.inputImages.min || (Boolean(videoPreset?.requiresImage) && imageCount === 0));
   const swapReady = Boolean(
     swapSettings?.enabled &&
     videoFile &&
@@ -305,7 +326,6 @@ export function GenerationForm({
     setExtension(null);
     setSelected(null);
     setConsent(false);
-    setCount(1);
     setCustomSize(false);
     setSubmissionId(crypto.randomUUID());
     if (next.service !== mode.service) {
@@ -317,6 +337,8 @@ export function GenerationForm({
       setVoiceInvalid(false);
       const s = services.find((s) => s.id === next.service);
       setRatio(s?.aspectRatios?.[0]?.id ?? "1:1");
+      setMarketplace(s?.marketplaces?.[0]?.id ?? "");
+      setCount(s?.minOutputs ?? 1);
     }
     if (menu.current) menu.current.open = false;
   }
@@ -409,7 +431,7 @@ export function GenerationForm({
     setSubmissionId(crypto.randomUUID());
     prompt.current?.focus();
   }
-  function newChat() {
+  function startOver() {
     setJobs([]);
     setSelected(null);
     setDescription("");
@@ -448,11 +470,11 @@ export function GenerationForm({
         <button
           type="button"
           className="studio-new-chat"
-          onClick={newChat}
+          onClick={startOver}
           disabled={busy}
         >
-          <Plus size={16} />
-          New chat
+          <RotateCcw size={16} aria-hidden="true" />
+          Start over
         </button>
       </div>
       <form className="studio-grid" onSubmit={(event) => void submit(event)}>
@@ -490,11 +512,13 @@ export function GenerationForm({
                 })}
               </div>
             </details>
-            <span className="studio-chat-label">
-              <MessageSquare size={15} />
-              Chat
-            </span>
           </div>
+          {video && videoPreset && !swap && (
+            <p className="studio-mode-description">
+              {videoPreset.description}
+              {videoPreset.requiresImage && " A product photo is required."}
+            </p>
+          )}
           <div
             className="studio-thread"
             ref={thread}
@@ -505,33 +529,23 @@ export function GenerationForm({
                 <Layers size={18} />
               </span>
               <div>
-                <strong>Let’s make something yours.</strong>
                 <p>
                   {content
                     ? "Tell me what your TikTok is about, who it’s for and the tone you want. I’ll suggest captions, hooks and hashtags."
                     : swap
                       ? "Upload your original video and a photo of the new character. Fine-tune the settings on the right."
-                      : "Choose a mode, add a reference and tell me what you have in mind. Fine-tune your settings on the right."}
+                      : definition.id === "avatar"
+                        ? "Choose a mode, add 1–3 selfies and describe the result you want."
+                        : photoRequired
+                          ? "Choose a mode, add a product photo and describe the result you want."
+                          : "Choose a mode and describe the result you want. A reference photo is optional."}
                 </p>
               </div>
             </div>
             {!jobs.length && !swap && (
               <div className="studio-suggestions">
-                {(content
-                  ? [
-                      "A funny caption for a behind-the-scenes video",
-                      "A short hook for my new product launch",
-                    ]
-                  : video
-                    ? [
-                        "A cinematic product reveal in soft morning light",
-                        "A playful unboxing with close-up details",
-                      ]
-                    : [
-                        "A clean studio shot with a soft natural shadow",
-                        "Warm sunlight, natural textures, editorial style",
-                      ]
-                ).map((s) => (
+                {suggestions
+                .map((s) => (
                   <button
                     type="button"
                     disabled={busy}
@@ -667,7 +681,7 @@ export function GenerationForm({
                           ? "Character reference"
                           : definition.inputImages.label
                       }
-                      min={definition.inputImages.min}
+                      min={photoRequired ? 1 : 0}
                       max={definition.inputImages.max}
                       onChange={setImageCount}
                       onPreview={setReference}
@@ -755,7 +769,7 @@ export function GenerationForm({
                 ? "3 caption ideas · 5 credits per request"
                 : swap
                   ? "Your video and reference stay private."
-                  : "Ctrl+V to paste a reference · Results are saved automatically"}
+                  : "Paste a reference with Ctrl+V or ⌘V · Results are saved automatically"}
             </p>
           </fieldset>
           {(error || swapError) && (
@@ -776,7 +790,7 @@ export function GenerationForm({
           )}
           {missingImage && (
             <p className="studio-notice">
-              Add a reference photo to use this mode.
+              Add a product photo to use this mode.
             </p>
           )}
           {swap && !swapSettings?.enabled && (
@@ -847,6 +861,7 @@ export function GenerationForm({
               onRetry={(job) =>
                 router.push(`/dashboard/${section}?retry=${job.id}`)
               }
+              photoOptional={!photoRequired}
             />
           )}
           <fieldset className="studio-settings" disabled={busy}>
@@ -932,7 +947,7 @@ export function GenerationForm({
                           value={m.id}
                           disabled={Boolean(voice) && m.id === "premium"}
                         >
-                          {m.title} · {m.resolution}
+                          {m.title} · {m.resolution} · {m.creditsPerSecond} credits / sec
                         </option>
                       ))}
                     </select>
@@ -959,21 +974,21 @@ export function GenerationForm({
                   )}
                   {definition.maxOutputs > 1 && (
                     <label>
-                      Variations
+                      {minOutputs > 1 ? "Variations for A/B test" : "Variations"}
                       <select
-                        aria-label="Variations"
+                        aria-label={minOutputs > 1 ? "Variations for A/B test" : "Variations"}
                         name="count"
                         value={count}
                         onChange={(e) => setCount(Number(e.target.value))}
                       >
                         {Array.from(
-                          { length: definition.maxOutputs },
-                          (_, i) => (
-                            <option key={i + 1} value={i + 1}>
-                              {i + 1} image{i ? "s" : ""}
-                            </option>
-                          ),
-                        )}
+                          { length: definition.maxOutputs - minOutputs + 1 },
+                          (_, i) => i + minOutputs,
+                        ).map((n) => (
+                          <option key={n} value={n}>
+                            {n} image{n > 1 ? "s" : ""}
+                          </option>
+                        ))}
                       </select>
                     </label>
                   )}
@@ -1024,7 +1039,8 @@ export function GenerationForm({
                   </>
                 )}
                 {!video && (
-                  <div className="studio-output-size">
+                  <div className="studio-output-size" role="group" aria-labelledby="output-size-heading">
+                    <h3 id="output-size-heading" className="studio-output-heading">Output size</h3>
                     <label className="studio-size-toggle">
                       <input
                         type="checkbox"
@@ -1116,10 +1132,10 @@ export function GenerationForm({
                     motion may vary between scenes.
                   </p>
                 )}
-                {model && price > duration * model.creditsPerSecond && (
-                  <p className="studio-notice">
-                    Includes {price / model.creditsPerSecond} generated seconds,
-                    trimmed to {duration}s.
+                {model && (
+                  <p className="studio-notice studio-price-rule">
+                    <strong>{model.title}:</strong> {videoRuleText(model)}.{" "}
+                    {duration} sec = {price} credits.
                   </p>
                 )}
                 {video && !extension && definition.voiceReferenceConfigured && (

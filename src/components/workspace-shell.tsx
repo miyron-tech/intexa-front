@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { LayoutGrid, Image, Film, Plus, Menu, X, LogOut, History, Shield, UserRound } from 'lucide-react';
 import { Wordmark } from './logo';
 import type { ServiceDefinition } from '@/lib/generation-types';
-const sections=[{id:'images',href:'/dashboard/images',title:'Image generation',icon:Image,color:'#7b66ab',tint:'#eee8f7',paths:['images','marketplace_card','product_shot','avatar']},{id:'video',href:'/dashboard/video',title:'Video generation',icon:Film,color:'#aa7148',tint:'#f4e8da',paths:['video','video_ad','character-swap']}];
+const sections=[{id:'images',href:'/dashboard/images',title:'Image generation',icon:Image,color:'#7b66ab',tint:'#eee8f7',paths:['images','marketplace_card','product_shot','avatar','text_to_image','social_cover','ad_creative','presentation_visual']},{id:'video',href:'/dashboard/video',title:'Video generation',icon:Film,color:'#aa7148',tint:'#f4e8da',paths:['video','video_ad','character-swap']}];
 export function WorkspaceShell({email,children,isAdmin,creditBalance}:{email:string;isAdmin:boolean;creditBalance:number;services:ServiceDefinition[];children:ReactNode;logoutAction:()=>Promise<void>}){
   const path=usePathname(),[open,setOpen]=useState(false);
   const current=sections.find(s=>s.paths.includes(path.split('/')[2]));
@@ -15,6 +15,6 @@ export function WorkspaceShell({email,children,isAdmin,creditBalance}:{email:str
       <div className="ws-sidebar-bottom"><div className="studio-credit-card"><span className="ws-eyebrow">YOUR BALANCE</span><strong>{(creditBalance??0).toLocaleString('en-US')}<small>credits</small></strong><Link href="/dashboard/billing">Add credits<Plus size={15}/></Link></div><div className="ws-account"><span className="ws-avatar">{email[0]?.toUpperCase()}</span><div><b>Your workspace</b><p title={email}>{email}</p></div><form action="/api/auth/logout" method="post"><button type="submit" aria-label="Sign out" title="Sign out"><LogOut size={16}/></button></form></div></div>
     </aside>
     {open&&<button className="ws-scrim" onClick={()=>setOpen(false)} aria-label="Close navigation overlay"/>}
-    <div className="ws-main"><header className="ws-topbar"><button className="ws-menu" onClick={()=>setOpen(true)} aria-label="Open workspace navigation" aria-expanded={open}><Menu size={21}/></button><span>Workspace<span className="ws-slash">/</span><b>{current?.title??(path.includes('billing')?'Buy credits':path.includes('account')?'Account':'Overview')}</b></span><Link href="/dashboard#recent-work" className="studio-autosaved"><span/>All creations saved</Link></header><div className="ws-content">{children}</div></div>
+    <div className="ws-main"><header className="ws-topbar"><button className="ws-menu" onClick={()=>setOpen(true)} aria-label="Open workspace navigation" aria-expanded={open}><Menu size={21}/></button><span>Workspace<span className="ws-slash" aria-hidden="true">/</span><b>{current?.title??(path.includes('billing')?'Buy credits':path.includes('account')?'Account':'Overview')}</b></span><Link href="/dashboard#recent-work" className="studio-autosaved"><span/>All creations saved</Link></header><div className="ws-content">{children}</div></div>
   </div>;
 }

@@ -6,6 +6,7 @@ import { AddressCombobox } from '@/components/address-combobox';
 import { addressErrors, CITY_NOT_LISTED, countryByCode, postalExample } from '@/lib/address-rules';
 import type { BillingDetails, CreditPackage, CustomPackage } from '@/lib/billing-types';
 import { COUNTRIES, type Country } from '@/lib/countries.data';
+import { customPriceCents, customTier } from '@/lib/pricing';
 const money = (cents: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
 const fieldNames: (keyof BillingDetails)[] = ['email', 'firstName', 'lastName', 'countryCode', 'city', 'postalCode', 'addressLine1'];
 // eslint-disable-next-line @next/next/no-img-element -- small static SVGs that next/image would not optimise
@@ -24,13 +25,13 @@ function matchCities(names: string[], query: string): string[] {
 export function CheckoutForm({ plans, customPackage, profile, profileValid, accountEmail, initialPlan }: { plans: CreditPackage[]; customPackage: CustomPackage; profile: BillingDetails | null; profileValid: boolean; accountEmail: string; initialPlan?: string }) {
   const [state, action, pending] = useActionState(checkout, {});
   const [planId, setPlanId] = useState(initialPlan === 'custom' ? 'custom' : plans.find(p => p.id === initialPlan)?.id ?? plans[0]?.id ?? 'custom');
-  const minCredits = customPackage.minAmountCents / customPackage.stepAmountCents * customPackage.creditsPerStep;
-  const maxCredits = customPackage.maxAmountCents / customPackage.stepAmountCents * customPackage.creditsPerStep;
-  const defaultCredits = customPackage.defaultAmountCents / customPackage.stepAmountCents * customPackage.creditsPerStep;
+  const { minCredits, maxCredits, defaultCredits, stepCredits } = customPackage;
   const [customQuantity, setCustomQuantity] = useState(String(defaultCredits));
   const quantity = Number(customQuantity);
-  const customValid = customQuantity.trim() !== '' && Number.isSafeInteger(quantity) && quantity >= minCredits && quantity <= maxCredits && quantity % customPackage.creditsPerStep === 0;
-  const customAmountCents = customValid ? quantity / customPackage.creditsPerStep * customPackage.stepAmountCents : 0;
+  const customValid = customQuantity.trim() !== '' && Number.isSafeInteger(quantity) && quantity >= minCredits && quantity <= maxCredits && quantity % stepCredits === 0;
+  const customAmountCents = customValid ? customPriceCents(quantity, customPackage) : 0;
+  const tier = customValid ? customTier(quantity, customPackage.tiers) : undefined;
+  const firstTier = [...customPackage.tiers].sort((a, b) => a.credits - b.credits)[0];
   const sliderCredits = Math.min(maxCredits, Math.max(minCredits, Number.isFinite(quantity) ? quantity : defaultCredits));
   const initialEmail = profile?.email ?? accountEmail;
   const [editing, setEditing] = useState(!profile || !profileValid || /\.(local|localhost|test|invalid|example|internal|lan)$/i.test(initialEmail));
@@ -39,6 +40,7 @@ export function CheckoutForm({ plans, customPackage, profile, profileValid, acco
   const [cities, setCities] = useState<{ code: string; names: string[] } | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof BillingDetails, string>>>({});
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [waived, setWaived] = useState(false);
   const country = countryByCode.get(details.countryCode);
   const cityNames = cities?.code === details.countryCode ? cities.names : null;
   useEffect(() => {
@@ -73,13 +75,14 @@ export function CheckoutForm({ plans, customPackage, profile, profileValid, acco
         <span className="block text-3xl mt-4">{plan.credits.toLocaleString('en-US')} credits</span><span className="block text-2xl mt-3">{money(plan.monthlyCents)}</span><span className="block hint mt-3">One-time payment · No subscription</span>
       </label>)}</div>
       <div className={`custom-package mt-5 ${planId === 'custom' ? 'is-selected' : ''}`}>
-        <label className="custom-package-choice"><span><span className="ws-eyebrow">CUSTOM</span><span className="block text-2xl mt-2">Choose your own credits</span><span className="block hint mt-2">From {money(customPackage.minAmountCents)} · Adjust in {money(customPackage.stepAmountCents)} steps</span></span><input type="radio" name="planId" value="custom" checked={planId === 'custom'} onChange={() => setPlanId('custom')} className="accent-ink"/></label>
+        <label className="custom-package-choice"><span><span className="ws-eyebrow">CUSTOM</span><span className="block text-2xl mt-2">Choose your own credits</span><span className="block hint mt-2">{minCredits.toLocaleString('en-US')} to {maxCredits.toLocaleString('en-US')} credits · The more you buy, the lower the price per credit</span></span><input type="radio" name="planId" value="custom" checked={planId === 'custom'} onChange={() => setPlanId('custom')} className="accent-ink"/></label>
         {planId === 'custom' && <div className="custom-package-controls">
-          <div className="custom-package-values"><label htmlFor="custom-credit-input" className="text-sm">Credits<input id="custom-credit-input" type="number" inputMode="numeric" min={minCredits} max={maxCredits} step={customPackage.creditsPerStep} required value={customQuantity} onChange={event => setCustomQuantity(event.target.value)} aria-describedby="custom-credit-hint" aria-invalid={!customValid} className="block w-full rounded-lg border border-line p-3 mt-2 text-2xl"/></label><div className="text-right"><span className="text-sm">Your price</span><output aria-live="polite" className="block text-3xl mt-2">{customValid ? money(customAmountCents) : '—'}</output><span className="hint">One-time payment</span></div></div>
-          <label htmlFor="custom-credit-slider" className="sr-only">Adjust credit quantity</label><input id="custom-credit-slider" type="range" min={minCredits} max={maxCredits} step={customPackage.creditsPerStep} value={sliderCredits} onChange={event => setCustomQuantity(event.target.value)} aria-valuetext={`${sliderCredits.toLocaleString('en-US')} credits, ${money(sliderCredits / customPackage.creditsPerStep * customPackage.stepAmountCents)}`} aria-describedby="custom-credit-hint" className="custom-credit-slider"/>
-          <div className="flex justify-between text-xs text-ink-muted"><span>{minCredits.toLocaleString('en-US')} credits · {money(customPackage.minAmountCents)}</span><span>{maxCredits.toLocaleString('en-US')} credits · {money(customPackage.maxAmountCents)}</span></div>
-          <p id="custom-credit-hint" className={`text-xs mt-4 ${customValid ? 'text-ink-muted' : 'text-danger'}`}>{customPackage.creditsPerStep.toLocaleString('en-US')} credits per {money(customPackage.stepAmountCents)} step. Enter {minCredits.toLocaleString('en-US')}–{maxCredits.toLocaleString('en-US')} credits or move the slider.</p>
-          <input type="hidden" name="customAmountCents" value={customValid ? customAmountCents : ''}/>
+          <div className="custom-package-values"><label htmlFor="custom-credit-input" className="text-sm">Credits<input id="custom-credit-input" type="number" inputMode="numeric" min={minCredits} max={maxCredits} step={stepCredits} required value={customQuantity} onChange={event => setCustomQuantity(event.target.value)} aria-describedby="custom-credit-hint" aria-invalid={!customValid} className="block w-full rounded-lg border border-line p-3 mt-2 text-2xl"/></label><div className="text-right"><span className="text-sm">Your price</span><output aria-live="polite" className="block text-3xl mt-2">{customValid ? money(customAmountCents) : '—'}</output><span className="hint">{customValid ? `${tier ? `${tier.name} price` : 'Base price'} · ` : ''}One-time payment</span></div></div>
+          <label htmlFor="custom-credit-slider" className="sr-only">Adjust credit quantity</label><input id="custom-credit-slider" type="range" min={minCredits} max={maxCredits} step={stepCredits} value={sliderCredits} onChange={event => setCustomQuantity(event.target.value)} aria-valuetext={`${sliderCredits.toLocaleString('en-US')} credits, ${money(customPriceCents(sliderCredits, customPackage))}`} aria-describedby="custom-credit-hint" className="custom-credit-slider"/>
+          <div className="flex justify-between text-xs text-ink-muted"><span>{minCredits.toLocaleString('en-US')} credits · {money(customPriceCents(minCredits, customPackage))}</span><span>{maxCredits.toLocaleString('en-US')} credits · {money(customPriceCents(maxCredits, customPackage))}</span></div>
+          <p id="custom-credit-hint" className={`text-xs mt-4 ${customValid ? 'text-ink-muted' : 'text-danger'}`}>Enter {minCredits.toLocaleString('en-US')}–{maxCredits.toLocaleString('en-US')} credits in steps of {stepCredits}, or move the slider.</p>
+          <ul className="custom-tiers text-xs text-ink-muted mt-2">{firstTier && <li>Under {firstTier.credits.toLocaleString('en-US')} credits: ${(customPackage.baseCentsPerCredit / 100).toFixed(3)} per credit</li>}{customPackage.tiers.map(item => <li key={item.id}>From {item.credits.toLocaleString('en-US')} credits: {item.name} price, {money(item.cents)} per {item.credits.toLocaleString('en-US')} credits</li>)}</ul>
+          <input type="hidden" name="customCredits" value={customValid ? quantity : ''}/>
         </div>}
       </div>
     </fieldset>
@@ -96,7 +99,9 @@ export function CheckoutForm({ plans, customPackage, profile, profileValid, acco
       </div><p className="hint mt-4">City names by <a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="underline">GeoNames</a>, CC BY 4.0.</p></> : <div className="mt-4 text-sm"><p className="font-medium">{details.firstName} {details.lastName}</p><p className="text-ink-muted mt-1">{details.email}</p><p className="text-ink-muted mt-1">{details.addressLine1}, {details.city}, {details.postalCode}, {country?.name ?? details.countryCode}</p><p className="hint mt-3">Saved to your account. Ready for checkout.</p>{fieldNames.map(name => <input key={name} type="hidden" name={name} value={details[name] ?? ''}/>)}</div>}
     </section>
     <label className="mt-6 flex items-start gap-2.5 text-sm leading-relaxed"><input type="checkbox" name="acceptTerms" required checked={termsAccepted} onChange={event => setTermsAccepted(event.target.checked)} className="mt-1 size-4 shrink-0 accent-ink"/><span>I agree to the <Link href="/legal/terms" target="_blank" className="underline">Terms of Service</Link> and the <Link href="/legal/refunds" target="_blank" className="underline">Refund &amp; Withdrawal Policy</Link>.</span></label>
-    <div className="mt-6 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between"><div><p className="text-lg">Total: <strong>{selectionValid ? money(selected.monthlyCents) : '—'}</strong></p><p className="hint">{selectionValid ? `${selected.credits.toLocaleString('en-US')} credits · ` : ''}Secure checkout by Wemopay</p></div><button type="submit" disabled={pending || !selectionValid} className="btn-primary p-4 rounded-lg">{pending ? 'Opening secure checkout…' : selectionValid ? `Pay ${money(selected.monthlyCents)} →` : 'Choose a valid quantity'}</button></div>
+    <label className="mt-3 flex items-start gap-2.5 text-sm leading-relaxed"><input type="checkbox" name="waiveWithdrawal" required checked={waived} onChange={event => setWaived(event.target.checked)} className="mt-1 size-4 shrink-0 accent-ink"/><span>I ask you to add the credits right away and understand that I lose the right of withdrawal for the credits I use.</span></label>
+    <p className="hint mt-2 ml-6">Unused purchased credits stay refundable as described in the <Link href="/legal/refunds" target="_blank" className="underline">Refund &amp; Withdrawal Policy</Link>. We confirm both choices in your order email.</p>
+    <div className="mt-6 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between"><div><p className="text-lg">Total: <strong>{selectionValid ? money(selected.monthlyCents) : '—'}</strong></p><p className="hint">{selectionValid ? `${selected.credits.toLocaleString('en-US')} credits · ` : ''}Secure checkout by Wemopay</p></div><button type="submit" disabled={pending || !selectionValid || !termsAccepted || !waived} className="btn-primary p-4 rounded-lg">{pending ? 'Opening secure checkout…' : !selectionValid ? 'Choose a valid quantity' : !termsAccepted || !waived ? 'Tick both boxes to pay' : `Pay ${money(selected.monthlyCents)} →`}</button></div>
     {state.error && <p role="alert" className="text-danger mt-3 text-sm">{state.error}</p>}
   </form>;
 }

@@ -20,6 +20,10 @@ POSTAL_OVERRIDES = {
     "IE": ("@## @@@@", r"^(D6W|[AC-FHKNPRTV-Y][0-9]{2})\s?([AC-FHKNPRTV-Y0-9]{4})$"),
 }
 
+# Countries we do not accept payments from (sanctions / payment provider restrictions).
+# Keep in sync with BLOCKED_COUNTRIES in backend/src/payments/blocked-countries.ts.
+BLOCKED = {"RU", "BY", "IR", "KP", "CU", "SY", "AF", "MM", "SD", "SS", "VE"}
+
 country_file, city_file, flags_dir = map(Path, sys.argv[1:4])
 
 countries = []
@@ -28,7 +32,7 @@ for line in country_file.read_text(encoding="utf-8").splitlines():
         continue
     row = line.split("\t")
     code, name, postal_format, postal_regex = row[0], row[4], row[13].strip(), row[14].strip()
-    if code in OBSOLETE or not (flags_dir / f"{code.lower()}.svg").exists():
+    if code in OBSOLETE or code in BLOCKED or not (flags_dir / f"{code.lower()}.svg").exists():
         continue
     postal_format, postal_regex = POSTAL_OVERRIDES.get(code, (postal_format, postal_regex))
     countries.append({"code": code, "name": name, "format": (postal_format or "").split("|")[0] or None, "postal": postal_regex or None})

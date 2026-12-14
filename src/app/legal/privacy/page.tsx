@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CompanyDetails, LegalDocument } from "@/components/legal-document";
 import { company } from "@/lib/company";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = pageMetadata("/legal/privacy", "Privacy Policy", "What personal data intexa-ai.com processes, why, who receives it, how long we keep it and your rights under the GDPR.");
 
 export default function PrivacyPage() {
   return (
     <LegalDocument
       title="Privacy Policy"
-      updated="2026-09-29"
+      updated="2026-12-11"
       intro={
         <p>
           This policy explains what personal data {company.name} collects when you use {company.website}, why, who receives it,
@@ -36,7 +37,7 @@ export default function PrivacyPage() {
         <tbody>
           <tr>
             <td>Account data</td>
-            <td>Email address, password (stored only as a one-way argon2 hash, never in readable form), account role, creation and update dates. When you start a credit purchase, we save your billing name and address to your account to prefill future purchases. You can edit these before checkout. We do not store card details.</td>
+            <td>Email address, password (stored only as a one-way argon2 hash, never in readable form), account role, creation and update dates. When you start a credit purchase, we save your billing name, payment email and address to your account to prefill future purchases. You can edit them at checkout or on the Account page. We do not store card details.</td>
             <td>You, at registration</td>
           </tr>
           <tr>
@@ -46,8 +47,8 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <td>Credit and purchase data</td>
-            <td>Credit balance, credit purchases (amount paid, credits received, date, internal note), receipts and invoices, and the value of credits used. For online payments: the payment provider’s transaction reference and status. We do not receive your full card number.</td>
-            <td>You, our team, the payment provider</td>
+            <td>Credit balance, credit purchases (payment number, amount paid, credits received, date, status and the reason a payment did not go through), your confirmation at checkout that the credits are added right away, receipts and invoices, and the value of credits used. The payment provider’s transaction reference and status. We do not receive your full card number.</td>
+            <td>You; the payment provider</td>
           </tr>
           <tr>
             <td>Generation content</td>
@@ -70,6 +71,11 @@ export default function PrivacyPage() {
             <td>You</td>
           </tr>
           <tr>
+            <td>Contact form messages</td>
+            <td>Your name, email address, the topic you choose, your message, the time it was sent and a message reference. If the email matches an open account, the message is linked to that account.</td>
+            <td>You, through the <Link href="/contact">contact form</Link></td>
+          </tr>
+          <tr>
             <td>Technical data</td>
             <td>IP address, request time, requested page and browser information in server logs, and your IP address temporarily in memory for rate limiting.</td>
             <td>Your browser</td>
@@ -83,8 +89,8 @@ export default function PrivacyPage() {
         <Link href="/legal/acceptable-use">Acceptable Use Policy</Link>).
       </p>
       <p>
-        <strong>Browser storage.</strong> If you save a draft in the workspace, your draft text and settings are stored only in
-        your own browser, not on our servers. See the <Link href="/legal/cookies">Cookie Policy</Link>.
+        <strong>Browser storage.</strong> We use only the cookies needed to keep you signed in. See the{" "}
+        <Link href="/legal/cookies">Cookie Policy</Link>.
       </p>
 
       <h2 id="purposes">3. Why we use your data and our legal basis</h2>
@@ -112,6 +118,11 @@ export default function PrivacyPage() {
             <td>Keeping accounting records, issuing invoices, meeting tax obligations</td>
             <td>Credit and purchase data, account email</td>
             <td>Legal obligation (Art. 6(1)(c)): Lithuanian accounting and tax law</td>
+          </tr>
+          <tr>
+            <td>Answering messages sent through the contact form and sending you a copy of your message</td>
+            <td>Contact form messages</td>
+            <td>Legitimate interests (Art. 6(1)(f)): replying to people who write to us; performance of a contract (Art. 6(1)(b)) for customers</td>
           </tr>
           <tr>
             <td>Handling withdrawal requests, complaints, refunds and consumer disputes</td>
@@ -182,19 +193,14 @@ export default function PrivacyPage() {
             <td>United States and other countries where the relevant provider operates, which may include the People’s Republic of China or Singapore</td>
           </tr>
           <tr>
-            <td>Email service provider</td>
-            <td>Hosts our support mailbox and sends service emails.</td>
-            <td>Stated on request</td>
+            <td>{company.mailProvider?.name ?? "Email service provider"}</td>
+            <td>Hosts our support mailbox and sends service emails, including contact form messages and the copy we send you.</td>
+            <td>{company.mailProvider?.location ?? "Stated on request"}</td>
           </tr>
           <tr>
-            <td>Payment service provider (when online checkout is available)</td>
-            <td>Processes your card payment as an independent controller under its own privacy policy, which is linked at checkout.</td>
-            <td>Stated at checkout</td>
-          </tr>
-          <tr>
-            <td>Amazon Web Services (CloudFront)</td>
-            <td>Delivers a video shown on our “page not found” screen. Your browser connects directly to it and it receives your IP address and browser information.</td>
-            <td>Global content delivery network</td>
+            <td>{company.paymentProvider}</td>
+            <td>Payments are processed by {company.paymentProvider}. It receives your billing name, payment email, billing address and the amount, and processes your card payment as an independent controller under its own privacy policy, which is linked at checkout.</td>
+            <td>Stated in {company.paymentProvider}’s privacy policy</td>
           </tr>
         </tbody>
       </table>
@@ -208,9 +214,9 @@ export default function PrivacyPage() {
         <li>to a buyer or successor if our business is reorganised or sold, under the same protections.</li>
       </ul>
       <p>
-        <strong>Our staff.</strong> A small number of authorised administrators can access account, credit and generation
-        records, including prompts and generated files, only as needed for support, billing, abuse prevention, legal compliance
-        and fixing errors. Administrative actions on credits and prices are logged.
+        <strong>Access within our company.</strong> A small number of authorised administrators can access account, credit and
+        generation records, including prompts and generated files, only as needed for support, billing, abuse prevention, legal
+        compliance and fixing errors. Administrative actions on credits and prices are logged.
       </p>
 
       <h2 id="transfers">5. International transfers</h2>
@@ -258,8 +264,8 @@ export default function PrivacyPage() {
             <td>3 years after the matter is closed, or longer if needed for a pending dispute or legal claim.</td>
           </tr>
           <tr>
-            <td>Support emails</td>
-            <td>Up to 3 years after the last message.</td>
+            <td>Support emails and contact form messages</td>
+            <td>Up to 3 years after the last message. Messages linked to an account are deleted when the account is closed.</td>
           </tr>
           <tr>
             <td>Server logs</td>

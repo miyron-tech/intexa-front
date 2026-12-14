@@ -35,3 +35,13 @@
   .custom-package-controls { padding: 0 20px 20px; }
   .custom-package-values { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 }
+
+.payment-history th{text-align:left;font-weight:600;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.payment-history td{padding:12px;border-top:1px solid var(--line);vertical-align:top}
+.payment-status{font-weight:550}
+.payment-status.is-completed{color:#2f5a1a}
+.payment-status:is(.is-failed,.is-cancelled,.is-not-completed){color:#8a2a1e}
+.custom-tiers{list-style:none;padding:0;display:flex;flex-direction:column;gap:2px}
+/* Darker sidebar on this page: darker text keeps contrast at 4.5:1 or more */
+.workspace-shell:has(.billing-page) .ws-sidebar nav a, .workspace-shell:has(.billing-page) .ws-nav-label { color: #4a4e42; }
+.workspace-shell:has(.billing-page) .ws-sidebar .brand-domain { --brand-domain: #4a5440; color: #4a5440; }

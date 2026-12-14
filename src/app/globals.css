@@ -6,7 +6,7 @@
   --surface: #fbfaf6;
   --surface-2: #eeeee5;
   --ink: #20211f;
-  --ink-muted: #75796b;
+  --ink-muted: #5c6152;
   --line: rgba(20, 20, 19, 0.12);
   --accent: #75864c;
   --accent-ink: #252b20;
@@ -167,14 +167,20 @@ h3 {
   }
 }
 
-.brand-wordmark{display:inline-flex;align-items:center;font-size:23px;font-weight:650;letter-spacing:-1.3px;white-space:nowrap}.brand-wordmark .brand-star{color:#7e8968;font-size:24px;margin:0 1px}.brand-wordmark .brand-tld{font-size:9px;align-self:flex-start;margin:2px 0 0 4px;letter-spacing:0}
+.brand-wordmark{display:inline-flex;align-items:center;font-size:23px;font-weight:650;letter-spacing:-1.3px;white-space:nowrap}.brand-wordmark .brand-star{color:#7e8968;font-size:24px;margin:0 1px}.brand-wordmark .brand-tld{font-size:12px;align-self:flex-start;margin:2px 0 0 4px;letter-spacing:0}
 .app-header .btn-primary{background:#252922;color:#f5f3ee}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-.brand-wordmark .brand-domain,.studio-wordmark .brand-domain{color:#858f74;font-size:.7em;letter-spacing:-.5px;align-self:baseline;margin-left:1px}
+.brand-wordmark .brand-domain,.studio-wordmark .brand-domain{color:var(--brand-domain,#5c6650);font-size:1em;font-family:var(--font-space-grotesk),var(--font-geist-sans),system-ui,sans-serif;font-weight:500;letter-spacing:-1px}
+.brand-wordmark,.studio-wordmark{align-items:baseline}
+.brand-wordmark .brand-name{font-family:var(--font-space-grotesk),var(--font-geist-sans),system-ui,sans-serif;font-weight:700;letter-spacing:-1.2px}
 
 /* Shared, resolution-independent Intexa mark. */
 .brand-wordmark .intexa-brand-mark{flex:none;width:1.35em;height:1.35em;margin-right:.32em;color:currentColor}
 
-.brand-wordmark .intexa-wordmark-art{display:block;width:180px;max-width:100%;height:auto;overflow:visible}
-@media(max-width:480px){.brand-wordmark .intexa-wordmark-art{width:148px}}
+@media(max-width:480px){.brand-wordmark{font-size:20px}}
+
+/* Shared header on the app pages: the logo is a 44 px tall touch target */
+.app-header a:has(.brand-wordmark){min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:700px){.field{min-height:44px}}
+@media (max-width:700px){.app-header nav a,.app-header nav button{min-height:44px;display:inline-flex;align-items:center}}

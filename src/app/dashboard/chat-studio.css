@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .studio-autosaved > span,
 .studio-status-dot {
@@ -60,9 +60,9 @@
   margin: 12px 0 17px;
 }
 .studio-credit-card small {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0;
-  color: #7b806e;
+  color: #64685a;
 }
 .studio-credit-card > a {
   display: flex;
@@ -71,7 +71,7 @@
   padding: 11px 13px;
   border-radius: 7px;
   background: #e7edda;
-  font-size: 11px;
+  font-size: 12px;
   color: #526044;
 }
 .studio {
@@ -90,9 +90,9 @@
   gap: 12px;
 }
 .studio-kicker {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 1.9px;
-  color: #929786;
+  color: #66695d;
   font-weight: 550;
 }
 .studio-heading h1 {
@@ -110,8 +110,8 @@
   background: #fbfaf6;
   border-radius: 8px;
   padding: 10px 13px;
-  font-size: 11px;
-  color: #69725d;
+  font-size: 12px;
+  color: #616a56;
 }
 .studio button:disabled {
   cursor: not-allowed;
@@ -171,9 +171,9 @@
 }
 .studio-mode-menu summary small {
   display: block;
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 1.3px;
-  color: #8f9585;
+  color: #65695e;
   margin-bottom: 4px;
 }
 .studio-mode-menu summary strong {
@@ -182,14 +182,14 @@
 }
 .studio-mode-menu summary > svg {
   margin-left: 8px;
-  color: #8a937d;
+  color: #636959;
 }
 .studio-chat-label {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
-  color: #959a8b;
+  font-size: 12px;
+  color: #65685e;
 }
 .studio-mode-options {
   position: absolute;
@@ -229,7 +229,7 @@
 }
 .studio-mode-options button > svg {
   margin-left: auto;
-  color: #6e7e57;
+  color: #5e6c4a;
 }
 .studio-thread {
   flex: 1;
@@ -253,7 +253,7 @@
   flex-shrink: 0;
   background: #e8edde;
   border-radius: 10px;
-  color: #7a8c60;
+  color: #5d6b49;
 }
 .studio-assistant-intro strong {
   font-size: 14px;
@@ -262,7 +262,7 @@
 }
 .studio-assistant-intro p {
   font-size: 12px;
-  color: #89907e;
+  color: #64695b;
   line-height: 1.85;
   margin-top: 7px;
   max-width: 335px;
@@ -278,8 +278,8 @@
   justify-content: space-between;
   gap: 15px;
   text-align: left;
-  font-size: 11px;
-  color: #7b866b;
+  font-size: 12px;
+  color: #616954;
   line-height: 1.65;
   border: 1px solid #e2e6d8;
   padding: 12px;
@@ -304,7 +304,7 @@
 }
 .studio-user-message > span {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--mode-color);
   margin-bottom: 5px;
 }
@@ -341,8 +341,8 @@
   display: block;
 }
 .studio-job-message small {
-  font-size: 10px;
-  color: #8a937c;
+  font-size: 12px;
+  color: #636959;
   display: block;
   margin-top: 5px;
   line-height: 1.5;
@@ -352,13 +352,13 @@
   height: 29px;
   display: grid;
   place-items: center;
-  color: #84976a;
+  color: #5f6c4c;
   background: #e8eddd;
   border-radius: 9px;
   flex-shrink: 0;
 }
 .studio-job-message > svg {
-  color: #8b9d73;
+  color: #5f6c4f;
 }
 .studio-composer {
   margin: 0 16px 13px;
@@ -387,7 +387,7 @@
   box-shadow: none;
 }
 .studio-composer textarea::placeholder {
-  color: #a0a592;
+  color: #66695d;
 }
 .studio-composer-bottom {
   display: flex;
@@ -403,12 +403,12 @@
 }
 .studio-composer-bottom > div > span {
   font-size: 12px;
-  color: #65734e;
+  color: #5e6c49;
   font-weight: 500;
 }
 .studio-composer-bottom small {
-  font-size: 9px;
-  color: #929a84;
+  font-size: 12px;
+  color: #636859;
 }
 .studio-send {
   display: flex;
@@ -427,19 +427,19 @@
 }
 .studio-send:disabled {
   background: #e7ebdd;
-  color: #949c86;
+  color: #636859;
 }
 .studio-composer-hint {
-  font-size: 8px;
-  color: #9a9f8d;
+  font-size: 12px;
+  color: #65685d;
   margin-top: 11px;
   text-align: center;
   line-height: 1.6;
 }
 .studio-attachments .label {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  color: #8d967e;
+  color: #646a59;
 }
 .studio-attachments .hint {
   display: none;
@@ -447,16 +447,16 @@
 .studio-attachments .ws-upload {
   width: auto;
   height: auto;
-  min-height: 36px;
+  min-height: 44px;
   padding: 8px 11px;
-  font-size: 10px;
+  font-size: 12px;
   border-radius: 7px;
   display: flex;
   flex-direction: row;
   gap: 7px;
   background: #f5f7ed;
   border-color: #d4ddc2;
-  color: #788865;
+  color: #5f6c50;
 }
 .studio-attachments img {
   height: 56px;
@@ -472,8 +472,8 @@
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  color: #8a917d;
-  font-size: 10px;
+  color: #64695b;
+  font-size: 12px;
   line-height: 1.5;
   margin: 8px 0 12px;
 }
@@ -484,19 +484,19 @@
 .studio-context {
   display: flex;
   gap: 8px;
-  font-size: 11px;
+  font-size: 12px;
   padding: 8px;
   border-radius: 6px;
   background: #edf1e3;
-  color: #72835b;
+  color: #5e6c4b;
 }
 .studio-context button {
   margin-left: auto;
 }
 .studio-error {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
-  color: #b04f43;
+  color: #a84b40;
   padding: 0 18px 12px;
   overflow-wrap: anywhere;
 }
@@ -504,8 +504,8 @@
   text-decoration: underline;
 }
 .studio-notice {
-  font-size: 10px;
-  color: #8a927c;
+  font-size: 12px;
+  color: #646a5a;
   line-height: 1.7;
 }
 .studio-chat > .studio-notice {
@@ -535,12 +535,12 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 .studio-preview-heading > span:last-child {
-  font-size: 8px;
-  color: #8d9880;
+  font-size: 12px;
+  color: #626a59;
   letter-spacing: 1px;
 }
 .studio-canvas {
@@ -570,7 +570,7 @@
   height: 66px;
   border: 1px solid #d9e1cb;
   border-radius: 18px;
-  color: #a1b18a;
+  color: #626b54;
   margin: 0 auto 22px;
   box-shadow: 0 8px 24px #b8c69e15;
   background: #f4f6ec;
@@ -582,9 +582,9 @@
   line-height: 1.4;
 }
 .studio-canvas-empty p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
-  color: #97a085;
+  color: #636957;
   max-width: 280px;
   margin: 12px auto 0;
 }
@@ -635,8 +635,8 @@
   justify-content: space-between;
   padding: 13px 17px;
   gap: 8px;
-  font-size: 9px;
-  color: #8a9778;
+  font-size: 12px;
+  color: #616b55;
   border-top: 1px solid #e1e6d5;
 }
 .studio-preview-footer > div {
@@ -648,7 +648,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .studio-result-actions {
   display: flex;
@@ -656,15 +656,15 @@
   justify-content: space-between;
   gap: 8px;
   padding: 0 17px 14px;
-  font-size: 9px;
-  color: #97a083;
+  font-size: 12px;
+  color: #636956;
 }
 .studio-result-actions button {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
-  color: #6c8152;
+  font-size: 12px;
+  color: #5b6d45;
 }
 .studio-variants {
   display: flex;
@@ -698,21 +698,21 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #879672;
+  color: #616b52;
   padding-bottom: 13px;
   border-bottom: 1px solid #e6eadd;
 }
 .studio-settings-heading h2 {
   font-size: 12px;
   font-weight: 500;
-  color: #5f7050;
+  color: #5c6c4d;
 }
 .studio-settings label {
   display: grid;
   gap: 8px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  color: #859372;
+  color: #616b53;
   min-width: 0;
 }
 .studio-settings :is(select, input:not([type="range"]):not([type="checkbox"])) {
@@ -722,8 +722,8 @@
   background: #f2f5e9;
   border-radius: 7px;
   padding: 10px 11px;
-  font-size: 11px;
-  color: #65774f;
+  font-size: 12px;
+  color: #5c6d48;
   outline-color: #a4b582;
 }
 .studio-settings-row {
@@ -748,27 +748,27 @@
   justify-content: space-between;
   gap: 12px;
   flex: 1;
-  font-size: 9px;
-  color: #93a17f;
+  font-size: 12px;
+  color: #616a53;
 }
 .studio-dimensions strong {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: #70835a;
+  color: #5c6c4a;
   font-weight: 450;
 }
 .studio-dimensions small {
-  font-size: 9px;
-  color: #a1ad91;
+  font-size: 12px;
+  color: #626958;
 }
 .studio-dimensions > svg {
-  color: #a5b196;
+  color: #626a59;
 }
 .studio-settings-footnote {
-  font-size: 8px;
-  color: #a0aa92;
+  font-size: 12px;
+  color: #63695a;
   line-height: 1.65;
   border-top: 1px solid #e5eadb;
   padding-top: 12px;
@@ -777,8 +777,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 10px;
-  color: #82936d;
+  font-size: 12px;
+  color: #5e6b4f;
   cursor: pointer;
   list-style: none;
 }
@@ -789,14 +789,14 @@
   margin-top: 13px;
 }
 .studio-extra .hint {
-  font-size: 10px;
+  font-size: 12px;
 }
 .studio-duration input[type="range"] {
   accent-color: #9db875;
   width: 100%;
 }
 .studio-duration .hint {
-  font-size: 9px;
+  font-size: 12px;
 }
 .studio-swap-inputs {
   display: grid;
@@ -812,19 +812,19 @@
   border-radius: 9px;
   padding: 13px;
   min-width: 0;
-  color: #82966a;
+  color: #5d6b4c;
 }
 .studio-swap-inputs strong {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 450;
   overflow-wrap: anywhere;
 }
 .studio-swap-inputs small {
-  font-size: 8px;
-  color: #9aaa87;
+  font-size: 12px;
+  color: #616b55;
 }
 .studio-swap-inputs input {
-  font-size: 9px;
+  font-size: 12px;
   max-width: 100%;
   margin-top: 5px;
 }
@@ -856,19 +856,19 @@
   padding: 16px 22px;
   background: #fff7f1;
   border-top: 1px solid #e9d8ce;
-  color: #a5664d;
+  color: #915943;
   align-self: end;
   width: 100%;
   font-size: 12px;
   z-index: 2;
 }
 .studio-preview-error p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   margin: 6px 0;
 }
 .studio-preview-error small {
-  font-size: 10px;
+  font-size: 12px;
 }
 .studio-generating {
   position: absolute;
@@ -912,14 +912,14 @@
   margin: 0 auto 20px;
 }
 .studio-generation-status p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   margin-top: 10px;
-  color: #768768;
+  color: #5e6b53;
 }
 .studio-generation-status small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 9px;
 }
 .studio-generation-status progress {
@@ -1101,10 +1101,10 @@
     letter-spacing: -1px;
   }
   .studio-kicker {
-    font-size: 7px;
+    font-size: 12px;
   }
   .studio-new-chat {
-    font-size: 10px;
+    font-size: 12px;
     padding: 8px;
     gap: 4px;
   }
@@ -1123,7 +1123,7 @@
     font-size: 13px;
   }
   .studio-assistant-intro p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .studio-composer textarea {
     font-size: 13px;
@@ -1141,7 +1141,7 @@
     margin: 0 10px 11px;
   }
   .studio-preview-footer {
-    font-size: 8px;
+    font-size: 12px;
   }
   .studio-generated-copy {
     padding: 22px;
@@ -1156,7 +1156,7 @@
     padding: 10px;
   }
   .studio-settings-footnote {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1171,8 +1171,8 @@
 }
 .studio-retry {
   padding: 0 17px 12px;
-  color: #82966b;
-  font-size: 10px;
+  color: #5d6b4d;
+  font-size: 12px;
 }
 .studio-retry button {
   text-decoration: underline;
@@ -1201,3 +1201,7 @@
   height: 13px;
   accent-color: #91a76c;
 }
+
+.studio-mode-description{margin:10px 0 0;font-size:13px;line-height:1.55;color:#4f5447}
+.studio-output-heading{font-size:13px;font-weight:600;margin:0 0 8px}
+.studio-price-rule strong{font-weight:600}

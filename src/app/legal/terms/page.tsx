@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CompanyDetails, LegalDocument } from "@/components/legal-document";
 import { company } from "@/lib/company";
 
-export const metadata: Metadata = { title: "Terms of Service" };
+export const metadata: Metadata = pageMetadata("/legal/terms", "Terms of Service", "The contract for using intexa-ai.com: credits, prices, payment, your content and results, liability and complaints.");
 
 export default function TermsPage() {
   return (
     <LegalDocument
       title="Terms of Service"
-      updated="2026-09-29"
+      updated="2026-12-11"
       intro={
         <p>
           These Terms govern your use of {company.website} (the “Service”). They form a contract between you and {company.name}.
@@ -53,12 +54,17 @@ export default function TermsPage() {
           receive them.
         </li>
         <li>
+          A photo is required in Listing cards, Product photography and Portraits &amp; avatars, and in the Product demo and
+          Unboxing video modes. Text to image, Social covers, Ad creatives, Presentation visuals and the other video modes work
+          from a text description alone; a reference photo is optional there.
+        </li>
+        <li>
           Before each generation, we show you its price in credits. We may prepare a model prompt from your description (for
           example, by translating it into English) using a text AI model.
         </li>
         <li>
           The AI models we use may change over time. We will keep the Service materially equivalent to what you paid for, and
-          we will tell you in advance about changes that materially reduce it (see section 13).
+          we will tell you in advance about changes that materially reduce it (see section 14).
         </li>
       </ul>
 
@@ -96,8 +102,8 @@ export default function TermsPage() {
       </p>
       <h3>6.2 Credit prices of generations</h3>
       <p>
-        The number of credits each generation costs depends on the tool, number of variants, quality and, for video, its
-        length. The current credit price is shown before you start each generation. If a credit price changes, the change never
+        The number of credits each generation costs depends on the tool, the number of variants and, for video, its length
+        and the quality you choose (Standard or Premium). The current credit price is shown before you start each generation. If a credit price changes, the change never
         applies to a generation you have already started, and if you have the old price on screen, we will ask you to reload and
         confirm the new price first.
       </p>
@@ -131,17 +137,10 @@ export default function TermsPage() {
 
       <h2 id="buying">7. Buying credits, prices and payment</h2>
       <h3>7.1 How you buy</h3>
-      <p>You can buy credit packages in either of two ways, depending on what is available when you buy:</p>
-      <ul>
-        <li>
-          <strong>Online checkout</strong>: select a package, review the order summary and total price, and confirm with the
-          order button that clearly states that you must pay; or
-        </li>
-        <li>
-          <strong>Via our support team</strong>: contact us, and we will confirm the package, total price and payment method in
-          writing before you pay.
-        </li>
-      </ul>
+      <p>
+        Credits are purchased online by card on the website. You choose a package or your own number of credits, review the
+        order summary and total price, and confirm with the order button that clearly states that you must pay.
+      </p>
       <p>
         The contract for a credit package is concluded when we confirm your order. Credits are added to your account once your
         payment is received. We confirm every purchase by email (a durable medium), including the package, price, these Terms
@@ -149,14 +148,7 @@ export default function TermsPage() {
       </p>
       <h3>7.2 Prices and taxes</h3>
       <ul>
-        <li>
-          Prices shown to consumers are final prices and include any value added tax (VAT) or other taxes that we must charge.
-          If VAT applies, it is calculated at the rate of the country where you live, and the order summary shows it.
-        </li>
-        <li>
-          Business customers see prices both with and without VAT where VAT applies. If you give us a valid VAT number from
-          another EU member state, the reverse-charge mechanism may apply, and you account for the VAT yourself.
-        </li>
+        <li>{company.name} is not VAT-registered. Prices do not include VAT.</li>
         <li>We do not charge extra fees for any payment method, and we never add paid extras with pre-ticked boxes.</li>
         <li>
           We may change package prices for future purchases at any time. A price change never affects credits you have already
@@ -165,8 +157,7 @@ export default function TermsPage() {
       </ul>
       <h3>7.3 Payment</h3>
       <p>
-        Card payments are processed by an independent payment service provider named at checkout. We do not receive or store
-        your full card number. Your bank or card issuer may apply its own charges, for example for currency conversion.
+        Payments are processed by {company.paymentProvider}. We do not receive or store your full card number. Your bank or card issuer may apply its own charges, for example for currency conversion.
       </p>
       <h3>7.4 Invoices</h3>
       <p>We issue a receipt or invoice for every purchase. Business customers may ask us to include their company details.</p>
@@ -245,7 +236,10 @@ export default function TermsPage() {
           We will supply the Service in conformity with this contract. If it is not in conformity, you have the legal remedies
           described in section 12.
         </li>
-        <li>Support is provided by email in English. We aim to reply within 2 business days.</li>
+        <li>
+          Support is provided by email and through our <Link href="/contact">contact form</Link>, in English and Lithuanian. We
+          aim to reply within {company.replyTime}.
+        </li>
       </ul>
 
       <h2 id="conformity">12. Conformity and your legal remedies (consumers)</h2>
@@ -276,8 +270,8 @@ export default function TermsPage() {
       <p>
         We are responsible for loss or damage you suffer that is a foreseeable result of our breach of these Terms or our
         negligence. We are not responsible for loss that was not foreseeable when the contract was made. The Service is for
-        personal and small-scale creative use; if you use it for business purposes, we are not liable to you as a consumer for
-        loss of profit, business or business opportunity.
+        personal and commercial use. If you use it for business purposes, we are not liable to you as a consumer for loss of
+        profit, business or business opportunity.
       </p>
       <h3>13.3 Business customers</h3>
       <p>Except as stated in section 13.1:</p>
@@ -321,9 +315,10 @@ export default function TermsPage() {
       <h2 id="termination">15. Ending the contract</h2>
       <h3>15.1 By you</h3>
       <p>
-        You may close your account at any time by emailing us from your account email address. If you are a consumer, we refund
-        the remaining purchase value of your unused purchased credits when you close your account, as described in the{" "}
-        <Link href="/legal/refunds">Refund &amp; Withdrawal Policy</Link>.
+        You may close your account at any time on the Account page of your workspace (“Close account and refund unused
+        credits”), or by emailing us from your account email address. If you are a consumer, we refund the remaining purchase
+        value of your unused purchased credits to the card you paid with within 14 days of closure and confirm the amount by
+        email, as described in the <Link href="/legal/refunds">Refund &amp; Withdrawal Policy</Link>.
       </p>
       <h3>15.2 By us</h3>
       <ul>

@@ -5,11 +5,12 @@ import { useActionState } from "react";
 import { register } from "@/app/actions/auth";
 import { Field } from "@/components/field";
 
-export function RegisterForm() {
+export function RegisterForm({ next }: { next?: string }) {
   const [state, action, pending] = useActionState(register, undefined);
 
   return (
     <form action={action} className="flex flex-col gap-4" noValidate>
+      {next && <input type="hidden" name="next" value={next} />}
       <Field
         label="Email"
         name="email"
@@ -26,6 +27,8 @@ export function RegisterForm() {
         autoComplete="new-password"
         required
         minLength={8}
+        maxLength={128}
+        aria-describedby="password-rule"
         errors={state?.errors?.password}
       />
       <Field
@@ -36,7 +39,7 @@ export function RegisterForm() {
         required
         errors={state?.errors?.confirmPassword}
       />
-      <p className="hint">At least 8 characters, with a letter and a digit.</p>
+      <p id="password-rule" className="hint">Use 8–128 characters, including at least one letter and one number.</p>
       <div className="flex flex-col gap-1.5">
         <label className="flex items-start gap-2.5 text-sm leading-relaxed">
           <input

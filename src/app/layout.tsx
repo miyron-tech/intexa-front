@@ -15,10 +15,24 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["500", "700"],
 });
 
+const SITE_TITLE = "intexa-ai.com — AI images and videos for your products";
+const SITE_DESCRIPTION =
+  "Listing cards, product photos, portraits, social covers, ad creatives and short product videos made with AI from one photo. Pay once, no subscription.";
+
 export const metadata: Metadata = {
-  title: { default: "intexa-ai.com", template: "%s · intexa-ai.com" },
-  description:
-    "Listing cards, product shots, video ads and portraits generated with AI",
+  metadataBase: new URL("https://intexa-ai.com"),
+  // Every tab shows the site name and what it does; inner pages put their own name first
+  title: { default: SITE_TITLE, template: `%s | ${SITE_TITLE}` },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "intexa-ai.com",
+    locale: "en_GB",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "intexa-ai.com — AI images and videos for your products" }],
+  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: ["/og-image.jpg"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
